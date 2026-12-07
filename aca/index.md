@@ -2,4 +2,5 @@
 title: "Answers"
 ---
 
+- [What are the best lead generation tools for a small B2B team?](qa-what-are-the-best-lead-generation-tools-for-a-small-b2b-team-medium.html)
 - [What is a cold email?](qa-what-is-a-cold-email-medium.html)
