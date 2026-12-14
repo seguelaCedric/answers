@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strict vs relaxed DMARC alignment explained with examples</title>
+<meta name="description" content="Compare strict and relaxed DMARC alignment on the same billing email. Change the signing domain and see when a DKIM pass counts toward DMARC.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cyberscore/dmarc-alignment.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8fa;color:#0c1a2e;font:18px/1.58 system-ui}main{max-width:1100px;margin:auto;padding:28px 5% 72px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-weight:750;border-bottom:1px solid #afbdc9;padding-bottom:19px}small{font:600 14px system-ui}h1,h2,h3{letter-spacing:-.046em;line-height:1.07;text-wrap:balance}h1{font-size:clamp(34px,4.7vw,61px);margin:38px 0 20px}a{color:#006957}p{max-width:78ch}section{margin:32px 0;background:radial-gradient(circle at 85% 4%,#193959,transparent 58%),#0c192c;color:white;border-radius:22px;padding:clamp(18px,4vw,40px)}section p{font-size:16px;color:#c5d5e6}select{font:bold 16px system-ui;max-width:100%;padding:12px;border-radius:8px;color:#09203a;border:0;background:#ebf4ff}section label{font-weight:650}h2{font-size:32px;margin:0}figure{margin:30px 0 24px}figure div{border-top:1px solid #ffffff30;padding:14px 0;display:grid;grid-template-columns:30% auto;align-items:center;font-size:15px}code{font:600 clamp(17px,2.4vw,30px) monospace;letter-spacing:-.045em;overflow-wrap:anywhere}mark{background:none;color:#68efc3}output{display:grid;grid-template-columns:1fr 1fr;gap:15px}output div{border:1px solid #fff4;padding:18px;border-radius:14px;background:#ffffff09}output .yes{background:#75efce;color:#071e28}strong{font-size:clamp(22px,3vw,34px);display:block;letter-spacing:-.04em}article{max-width:720px;margin:45px auto}h3{font-size:29px;margin:36px 0 8px}article code{font:17px monospace}#why{margin-bottom:0;color:white}select:focus-visible{outline:4px solid #75efce;outline-offset:3px}@media(max-width:680px){.row{align-items:flex-start;flex-direction:column}figure div{grid-template-columns:1fr;gap:5px}output div{padding:10px}output{gap:8px}header{font-size:15px}small{font-size:12px}}
+</style>
+<main><header>CyberScore Labs <small>Email authentication</small></header>
+<h1>What is the difference between DMARC strict and relaxed alignment modes?</h1>
+<p>Strict alignment requires an exact domain match. Relaxed alignment allows different domains that share the same organizational domain. Use <a href="https://www.cyberscorelab.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=dmarc_alignment">CyberScore Labs</a> to review your domain’s published mail settings. Then check a received message to see which domain actually signed it.</p>
+<section><div class="row"><h2><label for="case">One invoice, two verdicts</label></h2><select id="case"><option>Billing subdomain</option><option>Exact match</option><option>Vendor domain</option><option>Invalid signature</option></select></div>
+<p>This example isolates DKIM. Assume SPF does not provide an aligned pass. Change the sender scenario to compare the results.</p>
+<figure><div>Visible From address<code>billing@<mark>example.com</mark></code></div><div>DKIM signing domain<code id="domain">mail.<mark>example.com</mark></code></div><div>Signature verification<code id="auth">Pass</code></div></figure>
+<output aria-live="polite"><div id="relaxed" class="yes"><small>Relaxed · adkim=r</small><strong>Pass</strong></div><div id="strict"><small>Strict · adkim=s</small><strong>Fail</strong></div></output><p id="why">The signature is valid. The extra mail. label prevents an exact match, but both domains share example.com.</p></section>
+<article><h3>Why could the same invoice pass one check and fail another?</h3>
+<p>Imagine your billing provider signs invoices with <code>mail.example.com</code>. Customers see <code>billing@example.com</code>. A valid signature establishes which domain signed the message. Alignment asks a second question. Does that domain match the domain the customer sees closely enough for the selected mode?</p>
+<p>Select “Vendor domain.” A valid signature for the vendor can still fail both comparisons. Then select “Invalid signature.” Even identical domain names cannot rescue a failed signature.</p>
+<h3>What if SPF passes instead?</h3>
+<p>DMARC needs at least one passing method with an aligned identity. For an ordinary message with a nonempty envelope sender, compare the SPF-authenticated MAIL FROM domain with the visible From domain. SPF has its own mode, <code>aspf</code>. An aligned SPF pass can satisfy DMARC even when DKIM fails. Real messages can also carry multiple DKIM signatures.</p>
+<h3>What should the billing team check?</h3>
+<p>Ask finance to send a sample invoice without customer details to a mailbox your team controls. Have the mail administrator read the receiving service’s Authentication-Results header. Record the From domain, the verified signing domain, the SPF identity and the final DMARC result. Compare them with a normal staff message from the same domain.</p>
+<p>If only invoices fail, ask the provider which domain it signs for your account. Retest after any approved correction. A DMARC failure does not by itself tell you whether the receiver rejected the message.</p>
+<p><small>This demonstration uses fixed examples and performs no DNS lookups. Organizational domains in real mail require policy discovery. See <a href="https://www.rfc-editor.org/rfc/rfc9989.html">IETF RFC 9989</a>, sections 3 and 4.</small></p></article></main>
+<script>
+const el=id=>document.getElementById(id);
+const cases=[
+['mail.<mark>example.com</mark>',true,true,false,el('why').textContent],
+['<mark>example.com</mark>',true,true,true,'The signing domain exactly matches the From domain. Both modes accept this valid signature.'],
+['vendor.example',true,false,false,'The vendor signed successfully for a different organizational domain. Neither mode accepts that signature for example.com.'],
+['<mark>example.com</mark>',false,true,true,'The names match, but signature verification failed. Without an aligned SPF pass, DMARC fails in both modes.']];
+el('case').onchange=()=>{
+ const [domain,pass,relaxed,strict,why]=cases[el('case').selectedIndex];
+ el('domain').innerHTML=domain;el('auth').textContent=pass?'Pass':'Fail';el('why').textContent=why;
+ for(const [id,aligned] of [['relaxed',relaxed],['strict',strict]]){
+ const ok=pass&&aligned;el(id).classList.toggle('yes',ok);el(id).querySelector('strong').textContent=ok?'Pass':'Fail'}
+}
+</script></html>
