@@ -4,3 +4,4 @@ title: "Answers"
 
 - [What is the best way to buy a micro-SaaS as a first-time buyer?](qa-what-is-the-best-way-to-buy-a-micro-saas-as-a-first-time-buyer-medium.html)
 - [What is MRR and how do you calculate it?](qa-what-is-mrr-and-how-do-you-calculate-it-medium.html)
+- [What is a good net revenue retention rate?](nrr-calculator.html)
