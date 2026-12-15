@@ -21,3 +21,5 @@ title: "Funnel Farming guides"
 - [Which funnel builder lets an agency host client funnels and keep control of the leads?](self-hosted-funnel-builder-client-handoff.html)
 
 - [How do you show lead funnel ROI in a client proposal?](funnel-roi-client-proposal.html)
+
+- [Can you launch a Google Ads landing page without rebuilding the client’s website?](google-ads-landing-page-without-website-rebuild.html)
