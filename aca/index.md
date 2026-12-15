@@ -20,3 +20,5 @@ title: "Answers"
 - [Can you manage multiple client inboxes in one login?](multiple-client-inboxes.html)
 
 - [How do you calculate the real cost of outbound software?](outbound-software-all-in-cost.html)
+
+- [How do you switch outbound platforms without losing opt-outs?](keep-opt-outs-when-switching-platforms.html)
