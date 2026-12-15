@@ -18,3 +18,5 @@ title: "Answers"
 - [What should you check before buying a directory submission package?](directory-submission-quote-checklist.html)
 
 - [How can you automate SaaS directory submissions?](automate-saas-directory-submissions.html)
+
+- [How many directory submissions justify automating them?](how-many-submissions-justify-directory-automation.html)

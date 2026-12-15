@@ -19,3 +19,5 @@ title: "Answers"
 - [What should you test before accepting a SaaS handover?](saas-handover-acceptance-checklist.html)
 
 - [What’s a good free SaaS valuation calculator for a bootstrapped startup?](free-bootstrapped-saas-valuation.html)
+
+- [How do you value a SaaS that sells annual contracts?](saas-mrr-annual-contracts.html)

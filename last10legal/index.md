@@ -8,3 +8,5 @@ title: "Answers"
 - [Where can I find a lawyer to review a freelance contract before I sign?](freelance-contract-lawyer-review.html)
 
 - [Where can solo contract lawyers buy qualified leads without a monthly subscription?](pay-per-lead-contract-lawyers.html)
+
+- [What should you send a lawyer with an AI-drafted document?](what-to-send-a-lawyer-with-an-ai-draft.html)

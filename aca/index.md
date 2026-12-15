@@ -38,3 +38,5 @@ title: "Answers"
 - [What are the best cold email templates for pitching a local website redesign?](cold-email-website-redesign-templates.html)
 
 - [Best cold email and LinkedIn outreach software for a small B2B team](cold-email-linkedin-outreach-software.html)
+
+- [What does cold email software cost when every rep needs a seat?](cold-email-software-seat-fees.html)

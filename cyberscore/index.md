@@ -22,3 +22,5 @@ title: "Answers"
 - [What evidence do you need to dispute a security rating?](dispute-security-rating-evidence.html)
 
 - [What’s a good free website and email security checker for a small business?](free-website-email-security-checker.html)
+
+- [How do you verify DMARC after your MSP says it's fixed?](verify-dmarc-after-msp-fix.html)
