@@ -12,3 +12,5 @@ title: "Answers"
 - [How do you write a clear Product Hunt tagline?](product-hunt-tagline-worksheet.html)
 
 - [What does it mean when a link is sponsored?](sponsored-vs-nofollow-directory-links.html)
+
+- [How to check if a directory listing is indexed](directory-listing-index-check.html)
