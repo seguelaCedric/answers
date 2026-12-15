@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Long Should You Run an A/B Test? | Funnel Farming</title>
+<meta name="description" content="Estimate the traffic and calendar time needed for a local-service landing page test. This worksheet plans a test, not statistical significance.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/funnel-farming/landing-page-ab-test-duration.html"><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171c16;background:#f8faef;font:1rem/1.6 system-ui,sans-serif}main{max-width:68rem;margin:auto;padding:clamp(17px,5vw,56px)}header{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #293124;padding-bottom:14px;color:#213216;font:800 .78rem/1.4 system-ui;letter-spacing:.07em}h1{font-size:clamp(2.6rem,6.8vw,5rem);line-height:1;letter-spacing:-.06em;max-width:17ch;margin:.54em 0 .24em}h2{font-size:clamp(1.34rem,3vw,2rem);line-height:1.15;letter-spacing:-.035em}.lead{font-size:1.15rem;max-width:72ch}a{color:#2e4a0d;text-underline-offset:.2em;font-weight:650}.work{border:1px solid #aeb995;border-radius:16px;background:white;padding:clamp(15px,3vw,26px);margin:2rem 0}.work h2{margin-top:0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}label{display:block;font-weight:700}input{display:block;width:100%;margin-top:.3rem;padding:.65rem;font:inherit;color:#171c16;background:#fdfef9;border:1px solid #78846e;border-radius:6px}.results{display:grid;grid-template-columns:1fr 1fr;border:1px solid #9fae80;border-radius:15px;overflow:hidden;margin:1.3rem 0 .6rem}.results[hidden]{display:none}.results div{padding:clamp(12px,2.1vw,22px);background:#263322;color:#f5fae7}.results div+div{background:#ddeca6;color:#213216}output{display:block;font-size:clamp(1.8rem,4vw,2.9rem);font-weight:850;line-height:1.15;letter-spacing:-.04em;overflow-wrap:anywhere}.tag{font-size:.77rem;letter-spacing:.08em;font-weight:850}.decision{max-width:74ch;margin:2rem auto}.decision h2{margin-top:1.5em}aside{padding:.75rem 1rem;border-left:4px solid #65892c;background:#eef3df}.error{font-weight:750;color:#932d33}footer{margin-top:2rem;border-top:1px solid #92a283;padding:1rem 0;color:#384636;font-size:.9rem}@media(max-width:620px){header span{text-align:right}.fields,.results{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><b>FUNNEL FARMING</b><span>FIELD NOTES / TEST PLANNING</span></header>
+<h1>How long should you run an A/B test?</h1>
+<p class="lead">Run it long enough to reach the sample size in your test plan, cover the relevant operating cycle and let the measured outcomes arrive. A week isn’t a reliable default for a low-traffic local service page. <a href="https://funnel-farming.com/local-businesses?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=ab_test_duration">Funnel Farming</a> can help draft a different page or offer; use this worksheet to check whether there is enough comparable traffic to test the change.</p>
+<section class="work" aria-labelledby="calc"><h2 id="calc">Convert your sample target to calendar time</h2><p>Use a sample target that comes from your experiment design. The number here is fictional: 250 participants per variant is not a generally valid sample size. Assume a roughly equal random split between two variants.</p>
+<div class="fields">
+<label for="weekly">New eligible participants per week<input id="weekly" type="number" step="1" min="1" max="10000000" required value="75"></label>
+<label for="target">Planned participants per variant<input id="target" type="number" step="1" min="1" max="10000000" required value="250"></label>
+<label for="delay">Outcome observation window after the final entrant (days)<input id="delay" type="number" step="1" min="0" max="365" required value="7"></label>
+</div><div class="results" id="results" aria-live="polite">
+<div><b class="tag">ENROLLMENT ESTIMATE</b><output id="enroll">47 days</output><span>At the entered weekly traffic</span></div>
+<div><b class="tag">EARLIEST PLANNING ESTIMATE</b><output id="total">54 days</output><span>Enrollment plus outcome window</span></div>
+</div><p class="error" id="error" role="status" hidden></p><p id="method" role="status">500 total participants ÷ 75 eligible per week × 7 days, rounded up, plus 7 days for outcomes.</p><noscript><p>JavaScript updates the estimate; you can still use the displayed formula.</p></noscript></section>
+<article class="decision"><h2>Start with unique people, not page views</h2><p>Suppose a fictional plumbing page gets 150 clicks per week. After counting only eligible unique participants under consistent assignment, 75 remain. Two variants need 500 total participants if the experiment plan calls for 250 in each. At that rate enrollment takes about 47 calendar days; allowing a seven-day observation window after the last entrant gets you to about 54 days. Count actual assignments before reading the result, because random traffic splits and traffic levels may vary.</p>
+<h2>Use a conversion the office can actually verify</h2><p>If the change is meant to improve qualified inquiries, don’t substitute all button clicks as your final metric. Define qualification and the outcome window before launch. The agency owns assignment and page changes; dispatch owns a consistent qualification rule. If the run spans a holiday or the office changes its opening hours, note that before interpreting any difference. For campaign experiments, <a href="https://support.google.com/google-ads/answer/13826584?hl=en">Google Ads explains traffic splits and conversion delay</a>. A campaign experiment and a website-only test aren’t identical, so use the rules for the tool that assigns your page variants.</p>
+<aside><p><strong>If the timeline won’t work:</strong> Don’t announce a winner from a handful of inquiries. Fix clear mistakes directly, or design a different test with an appropriate outcome and enough traffic. This worksheet does not estimate significance, power or a minimum detectable effect.</p></aside>
+</article><footer>Educational worksheet by the Funnel Farming team. Example is fictional. Calculations run locally; this page does not run or change an experiment.</footer>
+</main><script>
+const $=id=>document.getElementById(id);
+const fields=['weekly','target','delay'].map($);
+const integer=n=>new Intl.NumberFormat('en-US').format(n);
+function update(){
+ const vals=fields.map(f=>f.valueAsNumber);
+ const invalid=fields.some(f=>!f.validity.valid)||vals.some(v=>!Number.isSafeInteger(v));
+ $('results').hidden=invalid;$('method').hidden=invalid;$('error').hidden=!invalid;
+ $('error').textContent=invalid?'Use positive whole numbers for weekly and target participants, and zero or more whole days for outcomes.':'';
+ if(invalid)return;
+ const [weekly,target,delay]=vals, enroll=Math.ceil(2*target*7/weekly);
+ $('enroll').textContent=integer(enroll)+(enroll===1?' day':' days');
+ $('total').textContent=integer(enroll+delay)+(enroll+delay===1?' day':' days');
+ $('method').textContent=integer(2*target)+' total participants ÷ '+integer(weekly)+' eligible per week × 7 days, rounded up, plus '+integer(delay)+(delay===1?' day':' days')+' for outcomes.';
+}
+for(const f of fields)f.addEventListener('input',update);update();
+</script></body></html>
