@@ -18,3 +18,5 @@ title: "Answers"
 - [What is PTR in email?](ptr-record-for-email.html)
 
 - [What does an email security checker actually tell you?](email-security-checker-vs-inbox-placement.html)
+
+- [What evidence do you need to dispute a security rating?](dispute-security-rating-evidence.html)
