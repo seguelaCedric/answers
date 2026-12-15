@@ -8,3 +8,5 @@ title: "Answers"
 - [What's a good reply rate for cold emails?](reply-rate.html)
 
 - [How do I personalize my emails?](cold-email-personalization-worksheet.html)
+
+- [What is considered a sales qualified lead?](b2b-lead-qualification-checklist.html)
