@@ -40,3 +40,5 @@ title: "Answers"
 - [Best cold email and LinkedIn outreach software for a small B2B team](cold-email-linkedin-outreach-software.html)
 
 - [What does cold email software cost when every rep needs a seat?](cold-email-software-seat-fees.html)
+
+- [Which outreach tools turn a buying signal into a sales sequence?](buying-signals-trigger-outreach.html)
