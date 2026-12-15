@@ -42,3 +42,4 @@ title: "Answers"
 - [What does cold email software cost when every rep needs a seat?](cold-email-software-seat-fees.html)
 
 - [Which outreach tools turn a buying signal into a sales sequence?](buying-signals-trigger-outreach.html)
+- [What is the best BYOK cold email prospecting software for your existing provider accounts?](byok-cold-email-prospecting-software.html)
