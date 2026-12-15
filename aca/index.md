@@ -36,3 +36,5 @@ title: "Answers"
 - [Is there an open-source alternative to HeyReach you can run yourself?](open-source-heyreach-alternative.html)
 
 - [What are the best cold email templates for pitching a local website redesign?](cold-email-website-redesign-templates.html)
+
+- [Best cold email and LinkedIn outreach software for a small B2B team](cold-email-linkedin-outreach-software.html)
