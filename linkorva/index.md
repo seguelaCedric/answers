@@ -10,3 +10,5 @@ title: "Answers"
 - [How do you track directory submissions?](saas-directory-submission-tracker.html)
 
 - [How do you write a clear Product Hunt tagline?](product-hunt-tagline-worksheet.html)
+
+- [What does it mean when a link is sponsored?](sponsored-vs-nofollow-directory-links.html)

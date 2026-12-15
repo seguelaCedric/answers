@@ -9,3 +9,5 @@ title: "Answers"
 - [What is the quick ratio in SaaS?](saas-quick-ratio.html)
 
 - [Is ARR the same as run rate revenue?](arr-vs-revenue-run-rate.html)
+
+- [How do I reconcile Stripe payouts?](payouts-vs-revenue.html)

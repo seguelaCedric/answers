@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Do I Reconcile Stripe Payouts? | Payout Bridge</title>
+<meta name="description" content="Practice reconciling a fictional Stripe payout. Separate gross charges, fees, refunds and adjustments, then check settlement timing.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cockcontest/payouts-vs-revenue.html"><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282018;background:#faf4ea;font:1rem/1.6 system-ui,sans-serif}main{max-width:68rem;margin:auto;padding:clamp(17px,5vw,56px)}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ac8b70;padding-bottom:14px;color:#76411f;font:800 .78rem/1.4 system-ui;letter-spacing:.07em}h1{font-size:clamp(2.6rem,6.6vw,4.9rem);line-height:1;letter-spacing:-.06em;max-width:19ch;margin:.54em 0 .24em}h2{font-size:clamp(1.34rem,3vw,2rem);line-height:1.15;letter-spacing:-.035em}.lead{font-size:1.15rem;max-width:72ch}a{color:#7d401f;text-underline-offset:.2em;font-weight:650}.work{border:1px solid #c69f80;border-radius:16px;background:#fffdf9;padding:clamp(15px,3vw,26px);margin:2rem 0}.work h2{margin-top:0}.fields,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}label{display:block;font-weight:750}input{display:block;width:100%;margin-top:.3rem;padding:.65rem;font:inherit;color:#282018;background:#fff9ee;border:1px solid #ae805d;border-radius:6px}.compare{border-radius:14px;overflow:hidden;border:1px solid #ae815c;margin:1.35rem 0 .7rem;gap:1px;background:#ae815c}.compare[hidden]{display:none}.compare div{padding:clamp(12px,2.1vw,22px);background:#fbe2c8}.compare div+div{background:#35271f;color:#fff4e9}.compare b,.compare output{display:block}.compare output{font-weight:850;font-size:clamp(1.9rem,4vw,3rem);line-height:1.25;letter-spacing:-.045em;overflow-wrap:anywhere}.tag{font-size:.77rem;letter-spacing:.08em;font-weight:850}.decision{max-width:74ch;margin:2rem auto}.decision h2{margin-top:1.5em}aside{padding:.75rem 1rem;border-left:3px solid #a85830;background:#fbebdc}.error{font-weight:750;color:#982645}footer{margin-top:2rem;border-top:1px solid #ae8f7a;padding:1rem 0;color:#5a4636;font-size:.9rem}@media(max-width:620px){header span{text-align:right}.fields,.compare{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><b>MRR COCK CONTEST</b><span>REVENUE FIELD NOTES / SETTLEMENT</span></header>
+<h1>How do I reconcile Stripe payouts?</h1>
+<p class="lead">Match the bank deposit to the specific payout, then reconcile the transactions Stripe grouped into it. Charges, fees, refunds, adjustments and settlement timing explain why a payout is not the same as monthly recurring revenue. The <a href="https://www.mrrcockcontest.lol/order?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=payout_vs_revenue">MRR Cock Contest leaderboard</a> shows reported recurring-revenue snapshots, not the transaction report you need to reconcile a deposit.</p>
+<section class="work" aria-labelledby="calc"><h2 id="calc">Build a simple payout bridge</h2><p>Use amounts from the same payout batch and currency. Enter the sample’s adjustment as a signed net credit or debit. The rows are illustrative and do not replace the processor’s own classifications.</p>
+<div class="fields">
+<label for="gross">Gross charges assigned to this payout ($)<input id="gross" type="number" step="0.01" min="0" max="1000000000" required value="5000"></label>
+<label for="fee">Fees deducted in this batch ($)<input id="fee" type="number" step="0.01" min="0" max="1000000000" required value="165"></label>
+<label for="refund">Refunds deducted in this batch ($)<input id="refund" type="number" step="0.01" min="0" max="1000000000" required value="200"></label>
+<label for="adjust">Other net adjustment, signed ($)<input id="adjust" type="number" step="0.01" min="-1000000000" max="1000000000" required value="-35"></label>
+</div><div class="compare" id="results" aria-live="polite">
+<div><b class="tag">GROSS CHARGES</b><output id="out-gross">$5,000</output><span>Before deductions</span></div>
+<div><b class="tag">NET OF INCLUDED TRANSACTIONS</b><output id="out-net">$4,600</output><span>Compare with the matched payout</span></div>
+</div><p class="error" id="error" role="status" hidden></p><p id="gap" role="status">The difference is $400 less than gross.</p><noscript><p>JavaScript updates the comparison; the sample remains visible without it.</p></noscript></section>
+<article class="decision"><h2>Start with the payout ID, not the calendar month</h2><p>In the example, $5,000 in charges minus $165 in fees, $200 in refunds and a $35 debit equals $4,600. Match the $4,600 deposit to the payout ID and currency, then inspect the batch. Charges from the reporting month can settle in a later payout, and a refund deducted now might relate to an earlier sale.</p>
+<p>The <a href="https://docs.stripe.com/reports/payout-reconciliation">Stripe payout reconciliation report</a> groups transactions for automatic payouts. Stripe recommends a balance-oriented reconciliation flow for manual payouts or when tracking your Stripe balance like a bank account.</p>
+<aside><p><strong>If the reconciliation doesn’t tie:</strong> Confirm the payout and settlement currency, review timing and any reversals or adjustments, and check that net values weren’t combined with fees already deducted. Don’t patch the difference by dropping it into recurring revenue.</p></aside>
+<h2>Verify recurring revenue separately</h2><p>For an MRR check, use active subscriptions normalized to a month and exclude one-time charges according to the policy you report. A payout can contain annual invoices collected upfront, refunds and unrelated transactions. One deposit is not evidence that the underlying revenue repeats monthly.</p></article>
+<footer>Educational example by MRR Cock Contest. Inputs are fictional by default and remain in your browser. This worksheet does not connect to Stripe, move money or give accounting advice.</footer>
+</main><script>
+const $=id=>document.getElementById(id);
+const fields=['gross','fee','refund','adjust'].map($);
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:n%100?2:0}).format(n/100);
+function update(){
+ const values=fields.map(f=>Math.round(f.valueAsNumber*100));
+ const invalid=fields.some(f=>!f.validity.valid)||values.some(v=>!Number.isSafeInteger(v));
+ $('results').hidden=invalid;$('gap').hidden=invalid;$('error').hidden=!invalid;
+ $('error').textContent=invalid?'Enter amounts in dollars and cents. Only the adjustment can be negative.':'';
+ if(invalid)return;
+ const [g,f,r,a]=values,n=g-f-r+a,d=n-g;$('out-gross').textContent=money(g);$('out-net').textContent=money(n);
+ $('gap').textContent=d===0?'Net matches gross for these rows.':money(Math.abs(d))+(d<0?' less than gross.':' more than gross.');
+ if(n<0)$('gap').textContent+=' A negative net is not a bank deposit; check the balance transactions and payout status.';
+}
+for(const f of fields)f.addEventListener('input',update);update();
+</script></body></html>
