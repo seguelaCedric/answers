@@ -17,3 +17,5 @@ title: "Funnel Farming guides"
 - [How should a contractor form handle out-of-area ZIP codes?](quote-form-service-area-zip-codes.html)
 
 - [How do you pitch a website redesign to a local business before a sales call?](pitch-local-website-redesign.html)
+
+- [Which funnel builder lets an agency host client funnels and keep control of the leads?](self-hosted-funnel-builder-client-handoff.html)
