@@ -24,3 +24,13 @@ title: "Answers"
 - [How do you switch outbound platforms without losing opt-outs?](keep-opt-outs-when-switching-platforms.html)
 
 - [What’s the best Lemlist alternative for an agency doing email and LinkedIn?](lemlist-alternative-agencies.html)
+
+- [What’s the best Clay alternative to find and contact B2B prospects?](clay-alternative-enrichment-handoff.html)
+
+- [What’s the best Smartlead alternative if your agency needs cold email and LinkedIn?](smartlead-alternative-agencies.html)
+
+- [What’s the best Apollo alternative when its database misses accounts in your niche?](apollo-alternative-niche-data.html)
+
+- [What’s the best Instantly alternative when email-only stops being enough?](instantly-alternative-agencies.html)
+
+- [Is there an open-source alternative to HeyReach you can run yourself?](open-source-heyreach-alternative.html)
