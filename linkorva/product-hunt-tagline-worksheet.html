@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Do You Write a Clear Product Hunt Tagline? | Linkorva</title>
+<meta name="description" content="Try a Product Hunt tagline in a local character counter and test whether a reader can tell what the product does.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/linkorva/product-hunt-tagline-worksheet.html"><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242037;background:#f8f5fe;font:1rem/1.6 system-ui,sans-serif}main{max-width:67rem;margin:auto;padding:clamp(17px,5vw,56px)}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #aa97c0;padding-bottom:14px;color:#52277b;font:800 .78rem/1.4 system-ui;letter-spacing:.07em}h1{font-size:clamp(2.6rem,6.6vw,4.9rem);line-height:1;letter-spacing:-.06em;max-width:18ch;margin:.54em 0 .24em}h2{font-size:clamp(1.34rem,3vw,2rem);line-height:1.15;letter-spacing:-.035em}.lead{font-size:1.15rem;max-width:71ch}a{color:#5d2990;text-underline-offset:.2em;font-weight:650}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:16px;overflow:hidden;border:1px solid #ae96cd;margin:2rem 0}.compare article{padding:clamp(15px,3vw,25px);background:#eee3f9}.compare article+article{background:#402367;color:#fff4ff}.tag{font-size:.77rem;letter-spacing:.08em;font-weight:850}.compare h2{margin:.41rem 0}.compare p{margin:0}.work{border:1px solid #ae96cd;border-radius:16px;background:white;padding:clamp(15px,3vw,26px)}.work h2{margin-top:0}label{display:block;font-weight:750}textarea{display:block;width:100%;margin-top:.3rem;min-height:4.7rem;padding:.65rem;font:inherit;color:#242037;background:#fdfaff;border:1px solid #9674b1;border-radius:6px;resize:vertical}.count{margin:.5rem 0 1.2rem;font-weight:780;color:#5d2990}.count.bad{color:#8e2144}.decision{max-width:74ch;margin:2rem auto}.decision h2{margin-top:1.5em}footer{margin-top:2rem;border-top:1px solid #aa97c0;padding:1rem 0;color:#463a59;font-size:.9rem}@media(max-width:620px){header span{text-align:right}.compare{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><b>LINKORVA</b><span>LAUNCH OPERATIONS / LISTING COPY</span></header>
+<h1>How do you write a clear Product Hunt tagline?</h1>
+<p class="lead">Name one thing the product does in terms a new reader can recognize. Put the task ahead of the brand claim and make the words short enough for the platform’s 60-character field. Use the <a href="https://linkorva.com/directories/producthunt?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=product_hunt_tagline">Linkorva Product Hunt entry</a> to find the launch venue and its submission route; confirm the current fields in Product Hunt itself.</p>
+<div class="compare" aria-label="Fictional example with a vague and a clear tagline">
+<article><p class="tag">HARD TO PICTURE</p><h2>The future of vendor management</h2><p>Readers can’t tell whether it finds vendors, pays invoices or manages contracts.</p></article>
+<article><p class="tag">A TASK YOU CAN PICTURE</p><h2>Track and approve vendor renewals</h2><p>Readers can name the task and decide whether the listing is worth opening.</p></article>
+</div>
+<section class="work" aria-labelledby="check"><h2 id="check">Try the name-and-tagline test</h2><p>Hide the description. Ask a teammate who hasn’t worked on this launch to say what the product does from the name and tagline alone. If they infer a different product, change the wording, not just the length.</p>
+<label for="tagline">Draft tagline <textarea id="tagline" spellcheck="true" rows="2">Track and approve vendor renewals</textarea></label>
+<p id="count" class="count" role="status">33 / 60 characters</p><p>This counter estimates characters locally. The platform’s editor is the final check, especially for emoji and combined characters. No entries are stored or submitted here.</p>
+<noscript><p>Enable JavaScript for the local counter; the comparison and review steps work without it.</p></noscript></section>
+<article class="decision"><h2>Give each field one job</h2><p>Don’t turn the tagline into a list of features. Put multi-team routing or approval rules in the description if that’s where the detail explains the benefit. The <a href="https://help.producthunt.com/en/articles/17834537-4-build-your-product-page">Product Hunt product-page guide</a> lists the tagline and description as separate fields and asks makers to say plainly what the product does.</p>
+<h2>Check whether the first visual proves the line</h2><p>For the renewal example, the first screenshot should show a renewal record and its approval state, not an unrelated analytics screen. Have the maker verify that the launch version really supports both tracking and approvals. If it only sends renewal reminders, write that instead. Save the final copy and approved image together so a late edit doesn’t change the promise.</p>
+</article><footer>Educational worksheet by the Linkorva team. Fictional example. Linkorva is not Product Hunt, and this worksheet does not submit listings.</footer>
+</main><script>
+const input=document.getElementById('tagline'), output=document.getElementById('count');
+const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+function countText(){
+ const n=segmenter?Array.from(segmenter.segment(input.value)).length:Array.from(input.value).length;
+ output.textContent=n+' / 60 characters'+(n>60?' · over the limit':'');output.classList.toggle('bad',n>60);
+}
+input.addEventListener('input',countText);countText();
+</script></body></html>

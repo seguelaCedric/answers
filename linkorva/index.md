@@ -8,3 +8,5 @@ title: "Answers"
 - [What are some popular product launch platforms? Compare cost per activated team](launch-platforms.html)
 
 - [How do you track directory submissions?](saas-directory-submission-tracker.html)
+
+- [How do you write a clear Product Hunt tagline?](product-hunt-tagline-worksheet.html)

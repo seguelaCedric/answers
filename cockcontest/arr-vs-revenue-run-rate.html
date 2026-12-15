@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is ARR the Same as Run Rate Revenue? | MRR Cock Contest</title>
+<meta name="description" content="Compare annual recurring revenue with annualized run rate in a fictional month that includes one-time fees.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cockcontest/arr-vs-revenue-run-rate.html"><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282018;background:#faf4ea;font:1rem/1.6 system-ui,sans-serif}main{max-width:68rem;margin:auto;padding:clamp(17px,5vw,56px)}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ac8b70;padding-bottom:14px;color:#76411f;font:800 .78rem/1.4 system-ui;letter-spacing:.07em}h1{font-size:clamp(2.6rem,6.6vw,4.9rem);line-height:1;letter-spacing:-.06em;max-width:18ch;margin:.54em 0 .24em}h2{font-size:clamp(1.34rem,3vw,2rem);line-height:1.15;letter-spacing:-.035em}.lead{font-size:1.15rem;max-width:72ch}a{color:#7d401f;text-underline-offset:.2em;font-weight:650}.work{border:1px solid #c69f80;border-radius:16px;background:#fffdf9;padding:clamp(15px,3vw,26px);margin:2rem 0}.work h2{margin-top:0}.fields,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}label{display:block;font-weight:750}input{display:block;width:100%;margin-top:.3rem;padding:.65rem;font:inherit;color:#282018;background:#fff9ee;border:1px solid #ae805d;border-radius:6px}.compare{border-radius:14px;overflow:hidden;border:1px solid #ae815c;margin:1.35rem 0 .7rem;gap:1px;background:#ae815c}.compare div{padding:clamp(12px,2.1vw,22px);background:#fbe2c8}.compare div+div{background:#35271f;color:#fff4e9}.compare[hidden]{display:none}.compare b,.compare output{display:block}.compare output{font-weight:850;font-size:clamp(1.9rem,4vw,3rem);line-height:1.25;letter-spacing:-.045em;overflow-wrap:anywhere}.tag{font-size:.77rem;letter-spacing:.08em;font-weight:850}.decision{max-width:74ch;margin:2rem auto}.decision h2{margin-top:1.5em}aside{padding:.75rem 1rem;border-left:3px solid #a85830;background:#fbebdc}.error{font-weight:750;color:#982645}footer{margin-top:2rem;border-top:1px solid #ae8f7a;padding:1rem 0;color:#5a4636;font-size:.9rem}@media(max-width:620px){header span{text-align:right}.fields,.compare{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><b>MRR COCK CONTEST</b><span>REVENUE FIELD NOTES / LABELS</span></header>
+<h1>Is ARR the same as run rate revenue?</h1>
+<p class="lead">No. Annual recurring revenue annualizes the recurring subscription base; annualized revenue run rate extrapolates a recent period’s total revenue. Both are sometimes written “ARR.” The <a href="https://www.mrrcockcontest.lol/order?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=arr_vs_revenue_run_rate">MRR Cock Contest leaderboard</a> labels some figures as ARR divided by 12. Before comparing one with a different snapshot, ask what the underlying annual number included.</p>
+<section class="work" aria-labelledby="calc"><h2 id="calc">Compare the two annualized figures</h2><p>In this simplified example, normalized recurring revenue and recognized recurring revenue for the month are the same. Add non-recurring revenue recognized in that same month, not cash collected for future months.</p>
+<div class="fields">
+<label for="recurring">Monthly recurring revenue ($)<input id="recurring" type="number" step="0.01" min="0" max="1000000000" required value="10000"></label>
+<label for="one-time">One-time revenue in the same month ($)<input id="one-time" type="number" step="0.01" min="0" max="1000000000" required value="5000"></label>
+</div><div class="compare" id="results" aria-live="polite">
+<div><b class="tag">ANNUAL RECURRING REVENUE</b><output id="arr">$120,000</output><span>Recurring amount × 12</span></div>
+<div><b class="tag">ANNUALIZED REVENUE RUN RATE</b><output id="run-rate">$180,000</output><span>Combined month × 12</span></div>
+</div><p class="error" id="error" role="status" hidden></p><p id="gap" role="status">The gap is $60,000 of annualized non-recurring revenue.</p><noscript><p>JavaScript updates the comparison; the default example is visible without it.</p></noscript></section>
+<article class="decision"><h2>Why the same month can produce two answers</h2><p>Imagine a fictional SaaS with $10,000 a month in subscriptions, $3,000 of setup revenue and $2,000 from one-time licenses. Its annual recurring revenue under this simplified subscription model is $120,000. Multiplying the full $15,000 month by 12 gives $180,000, but that assumes those extra amounts recur in equivalent periods. It is not proof of either subscriptions or the revenue already earned this year.</p>
+<aside><p><strong>When someone reports “$180,000 ARR,” ask:</strong> “Does that mean annual recurring revenue or annualized all-revenue run rate? What period did you use, and what did you exclude?”</p></aside>
+<h2>Use the actual inputs when the numbers aren’t aligned</h2><p>Outside this example, normalized subscription MRR and a month’s recognized recurring revenue may differ. Use subscription records for one metric and the actual period revenue mix for the other. Follow a documented policy for usage charges and commitments; don’t infer that a single busy month is guaranteed future revenue. See <a href="https://stripe.com/gb/resources/more/what-is-annual-recurring-revenue-a-guide-for-saas-businesses">Stripe’s comparison of annual recurring revenue and annualized run rate</a>.</p></article>
+<footer>Educational example by MRR Cock Contest. Inputs are fictional by default; the calculator runs locally and is not an accounting statement or valuation.</footer>
+</main><script>
+const $=id=>document.getElementById(id);
+const fields=['recurring','one-time'].map($);
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:n%100?2:0}).format(n/100);
+function update(){
+ const values=fields.map(f=>Math.round(f.valueAsNumber*100));
+ const invalid=fields.some(f=>!f.validity.valid)||values.some(v=>!Number.isSafeInteger(v));
+ $('results').hidden=invalid;$('gap').hidden=invalid;$('error').hidden=!invalid;
+ $('error').textContent=invalid?'Enter two nonnegative amounts in dollars and cents.':'';
+ if(invalid)return;
+ const [r,o]=values;$('arr').textContent=money(r*12);$('run-rate').textContent=money((r+o)*12);
+ $('gap').textContent=o?'The gap is '+money(o*12)+' of annualized non-recurring revenue.':'The numbers match in this example because there is no non-recurring revenue.';
+}
+for(const f of fields)f.addEventListener('input',update);update();
+</script></body></html>

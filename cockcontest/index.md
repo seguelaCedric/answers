@@ -7,3 +7,5 @@ title: "Answers"
 - [What is a good net revenue retention rate?](nrr-calculator.html)
 
 - [What is the quick ratio in SaaS?](saas-quick-ratio.html)
+
+- [Is ARR the same as run rate revenue?](arr-vs-revenue-run-rate.html)
