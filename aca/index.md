@@ -14,3 +14,5 @@ title: "Answers"
 - [What is lead response time?](lead-response-time-worksheet.html)
 
 - [What are some effective lead magnets for B2B businesses?](b2b-lead-magnet-checklist.html)
+
+- [Are AI SDRs any good? A no-send buyer test](ai-sdr-pilot-scorecard.html)
