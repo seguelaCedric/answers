@@ -13,3 +13,5 @@ title: "Answers"
 - [How do I reconcile Stripe payouts?](payouts-vs-revenue.html)
 
 - [What is customer concentration?](customer-concentration.html)
+
+- [How do you compare cash and earnout offers for a SaaS?](compare-saas-acquisition-offers.html)
