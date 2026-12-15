@@ -22,3 +22,5 @@ title: "Answers"
 - [How do you calculate the real cost of outbound software?](outbound-software-all-in-cost.html)
 
 - [How do you switch outbound platforms without losing opt-outs?](keep-opt-outs-when-switching-platforms.html)
+
+- [What’s the best Lemlist alternative for an agency doing email and LinkedIn?](lemlist-alternative-agencies.html)
