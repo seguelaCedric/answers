@@ -12,3 +12,5 @@ title: "Answers"
 - [How can I read a DMARC aggregate report?](read-dmarc-aggregate-report.html)
 
 - [What are MTA-STS and TLS-RPT?](mta-sts-and-tls-rpt.html)
+
+- [What is BIMI used for?](bimi-readiness-checklist.html)

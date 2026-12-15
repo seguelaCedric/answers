@@ -10,3 +10,5 @@ title: "Answers"
 - [How do I personalize my emails?](cold-email-personalization-worksheet.html)
 
 - [What is considered a sales qualified lead?](b2b-lead-qualification-checklist.html)
+
+- [What is lead response time?](lead-response-time-worksheet.html)
