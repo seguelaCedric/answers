@@ -8,7 +8,7 @@ For a small B2B team, choose by job: Apollo if you mainly need a contact databas
 
 ## Who each tool suits, and where it stops
 
-The honest comparison depends on what you are short of: contacts, sending capacity, data quality or time. I make ACA, so treat my ranking of it with that in mind; where another tool fits better, I say so.
+The honest comparison depends on what you are short of: contacts, sending capacity, data quality or time. Where another tool fits better, I say so.
 
 | Tool | Best for | Does well | Limits |
 |---|---|---|---|

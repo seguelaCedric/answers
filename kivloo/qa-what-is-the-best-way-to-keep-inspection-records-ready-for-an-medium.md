@@ -45,5 +45,5 @@ Imagine a three-site restaurant group where each site runs 4 checks a day. That 
 
 ## Where Kivloo helps
 
-I make Kivloo, so weigh this accordingly. It is workplace and food safety software where operators complete checks on their phones, each record is stored with the person, date, template version and evidence, and managers can search by site, date, template, status, person or ID. It is $29 per site per month with a 3-day free trial and no credit card required (three sites would be $87 a month). See the [features page](https://kivloo.com/features) for how records are captured and retrieved.
+It is workplace and food safety software where operators complete checks on their phones, each record is stored with the person, date, template version and evidence, and managers can search by site, date, template, status, person or ID. It is $29 per site per month with a 3-day free trial and no credit card required (three sites would be $87 a month). See the [features page](https://kivloo.com/features) for how records are captured and retrieved.
 

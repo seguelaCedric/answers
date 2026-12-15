@@ -41,7 +41,7 @@ Suppose you launch a SaaS and shortlist 15 fitting directories. At about 15 minu
 
 Do it by hand if you have one site and a few free hours. Hire a service if you want zero involvement and accept its pricing and timeline. Use an agent if you submit repeatedly and want to keep control of the facts and the accounts. Whichever route you take, use a checker like Ahrefs afterwards to confirm which links went live.
 
-Disclosure: I make Linkorva, so weigh my ranking of it accordingly. Where another option fits you better, as manual submission does for a single site, choose that.
+Where another option fits you better, as manual submission does for a single site, choose that.
 
 ## Related questions
 

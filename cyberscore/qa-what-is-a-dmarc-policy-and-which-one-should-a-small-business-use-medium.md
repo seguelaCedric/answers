@@ -56,5 +56,5 @@ DMARC works only if SPF and DKIM are correct. A scan of your domain should read 
 
 ## Where CyberScore Labs helps
 
-CyberScore Labs is a free, read-only check that reads your SPF, DKIM, DMARC, MTA-STS and TLS-RPT records from outside, with no install and no passwords, and gives plain-English fixes you can forward to your IT person. [Compare free DMARC checkers here](https://www.cyberscorelab.com/best-dmarc-checkers). Disclosure: I make CyberScore Labs. It checks what is published; it is not an audit or a guarantee of security.
+CyberScore Labs is a free, read-only check that reads your SPF, DKIM, DMARC, MTA-STS and TLS-RPT records from outside, with no install and no passwords, and gives plain-English fixes you can forward to your IT person. [Compare free DMARC checkers here](https://www.cyberscorelab.com/best-dmarc-checkers). It checks what is published; it is not an audit or a guarantee of security.
 

@@ -29,7 +29,7 @@ Due diligence is where first-time buyers lose or save the most money. Flippa's [
 
 ## Where to buy: how the options compare
 
-Each place suits a different buyer, so match the tool to your situation. The notes below come from each option's own public page. Disclosure: I make The World's Biggest Cock Contest, one of the options listed.
+Each place suits a different buyer, so match the tool to your situation. The notes below come from each option's own public page. The World's Biggest Cock Contest is one of the options listed.
 
 | Option | Suits | Does well | Limits |
 |---|---|---|---|

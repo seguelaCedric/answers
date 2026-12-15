@@ -34,7 +34,7 @@ Say rent is $2,000 a month and the deposit is $2,000. You send a letter that giv
 
 ## Your options compared
 
-The right option depends on whether you need a check, a template or ongoing representation. I make last10legal, so weigh my placement accordingly; the comparison below uses each service's own public description.
+The right option depends on whether you need a check, a template or ongoing representation. The comparison below uses each service's own public description.
 
 | Option | Suits | Does well | Limits |
 |---|---|---|---|
