@@ -18,3 +18,5 @@ title: "Answers"
 - [Are AI SDRs any good? A no-send buyer test](ai-sdr-pilot-scorecard.html)
 
 - [Can you manage multiple client inboxes in one login?](multiple-client-inboxes.html)
+
+- [How do you calculate the real cost of outbound software?](outbound-software-all-in-cost.html)
