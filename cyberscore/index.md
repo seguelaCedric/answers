@@ -8,3 +8,5 @@ title: "Answers"
 - [What is the difference between DMARC strict and relaxed alignment modes?](dmarc-alignment.html)
 
 - [What counts as an SPF lookup?](spf-lookup.html)
+
+- [How can I read a DMARC aggregate report?](read-dmarc-aggregate-report.html)

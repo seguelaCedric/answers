@@ -6,3 +6,5 @@ title: "Answers"
 - [What is a cold email?](qa-what-is-a-cold-email-medium.html)
 
 - [What's a good reply rate for cold emails?](reply-rate.html)
+
+- [How do I personalize my emails?](cold-email-personalization-worksheet.html)

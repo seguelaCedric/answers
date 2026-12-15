@@ -3,3 +3,5 @@ title: "Funnel Farming guides"
 ---
 
 - [What are some important metrics to track for a landing page?](landing-page-metrics.html)
+
+- [What should be included in a website audit?](website-inquiry-audit.html)

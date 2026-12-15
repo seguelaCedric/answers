@@ -6,3 +6,5 @@ title: "Answers"
 - [What is directory submission in SEO and does it still work?](qa-what-is-directory-submission-in-seo-and-does-it-still-work-medium.html)
 
 - [What are some popular product launch platforms? Compare cost per activated team](launch-platforms.html)
+
+- [How do you track directory submissions?](saas-directory-submission-tracker.html)
