@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product launch platforms compared | Cost per activated team</title>
+<meta name="description" content="Compare Product Hunt, Show HN and specialist directories. Enter preparation time, fees and activated teams to decide where your next launch belongs.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/linkorva/launch-platforms.html">
+<style>
+*{box-sizing:border-box}body{background:#f8f9ff;color:#15183b;font:18px/1.53 system-ui;margin:auto;max-width:1020px;padding:4vw}header{font-weight:700;border-bottom:1px solid #aeb1db;padding-bottom:14px;color:#4034be}h1,h2{letter-spacing:-.045em;line-height:1.04}h1{font-size:clamp(39px,6vw,67px);max-width:21ch;margin:32px 0 16px}p{max-width:71ch}section{background:#1b1949;color:white;padding:clamp(18px,3vw,34px);border-radius:24px;margin:32px 0}h2{font-size:30px}section h2{margin:0}label{font-size:14px;display:block}input,button{font:inherit;border:0;border-radius:7px;padding:9px;color:#171535}input{width:100%;font-size:18px;margin-top:4px}button{background:#c5f49f;cursor:pointer;font-weight:650}article{display:grid;grid-template-columns:1.6fr repeat(3,1fr) 1.4fr;gap:14px;align-items:center;padding:18px 0;border-top:1px solid #514f7c}output{color:#c5f49f;font-weight:700;font-size:21px;overflow-wrap:anywhere}i{display:block;height:6px;border-radius:5px;background:#c5f49f;margin-top:8px}a{color:#4436ad;font-weight:bold}footer{font-size:14px;margin:32px 0}section p{font-size:16px}form>label{max-width:190px;margin:20px 0}@media(max-width:700px){article{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}b,output{grid-column:1/-1}input{padding:7px}article label{font-size:13px}}
+</style>
+<main><header>Linkorva &nbsp; / &nbsp; Launch planning</header>
+<h1>What are some popular product launch platforms?</h1>
+<p>Product Hunt suits a coordinated release. Show HN works well for a tool developers can try immediately. For a product aimed at a narrow audience, use Linkorva to find specialist directories where buyers already compare tools in your category.</p>
+<section><h2>Which launch earned a second round?</h2>
+<p>Try these fictional results for a team reporting app. Count a team once when it shares its first live report within seven days of signup. Shorter bars mean lower cost per activated team.</p>
+<form><label>Team cost per hour ($)<input type="number" min="0" step="any" value="60" required></label>
+<div id="rows"></div><p id="result" aria-live="polite"></p><button type="reset">Restore example</button></form></section>
+<h2>How to read the result</h2>
+<p>In the example, Product Hunt brought in 12 active teams for $480 of staff time. A specialist directory brought in six for $120 of staff time and a hypothetical $30 listing fee. If you have another $150, investigate a second directory with a similar audience. Check for overlap before you pay. The same six teams may already use both sites.</p>
+<p>Show HN cost $60 per activation in this example. If a developer also reported a bug that prevented other teams from sharing a report, keep that finding in your launch notes. The calculator measures acquisition cost only.</p>
+<h2>What should you prepare?</h2>
+<p><strong>Product Hunt.</strong> Show the finished report in the first screenshot. Put the person who built the sharing feature on the launch calendar to answer questions.</p>
+<p><strong>Show HN.</strong> Give readers a working demo with sample data. If the only available action is joining a waitlist, save this channel until people can try the product.</p>
+<p><strong>Specialist directories.</strong> Read the three listings closest to your product. If they target solo users and your product needs a whole team, look for a closer match.</p>
+<h2>Keep the comparison fair</h2>
+<p>Give each listing a distinct campaign link. Count each organization under its first recorded launch source and keep unknown sources separate. For a seven-day signup window and another seven days to activate, wait 14 days from launch before comparing final totals. Record all preparation and follow-up hours across the team.</p>
+<p>We build Linkorva. <a href="https://linkorva.com/directories?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=launch_platforms">Find a launch directory for your product</a> and check its current submission terms before budgeting.</p>
+<footer>Further reading: Product Hunt Launch Guide and Show HN Guidelines. All costs and outcomes above are illustrative. Calculations stay in your browser.</footer></main>
+<script>
+const form=document.querySelector('form'), rows=document.querySelector('#rows'), result=document.querySelector('#result');
+const data=[['Product Hunt',8,0,12],['Show HN',3,0,3],['Directory',2,30,6]];
+for(const [name,...vals] of data)rows.insertAdjacentHTML('beforeend','<article><b>'+name+'</b>'+vals.map((v,j)=>'<label>'+['Hours','Fees ($)','Teams'][j]+'<input required type="number" min="0" step="'+(j===2?'1':'any')+'" value="'+v+'"></label>').join('')+'<output></output></article>');
+function update(){
+const lines=[...rows.children],rate=form.querySelector('input').valueAsNumber;
+const costs=lines.map(row=>{let [h,f,n]=[...row.querySelectorAll('input')].map(i=>i.valueAsNumber);return n?(h*rate+f)/n:null});
+const ok=form.matches(':valid')&&costs.every(c=>c===null||Number.isFinite(c));
+const valid=costs.filter(c=>c!==null),max=Math.max(...valid,1);
+lines.forEach((row,i)=>{const o=row.querySelector('output'),v=costs[i];o.textContent=!ok?'Check inputs':v===null?'No activations':v.toLocaleString('en-US',{style:'currency',currency:'USD'});if(ok&&v!==null)o.insertAdjacentHTML('beforeend','<i style="width:'+100*v/max+'%"></i>')});
+result.textContent=ok?'Cost per team = (hours × hourly cost + fees) ÷ activated teams. Zero activations means there is no cost per team to compare.':'Enter nonnegative values in every field and whole numbers for teams.'}
+form.oninput=update;form.onreset=()=>setTimeout(update);form.onsubmit=e=>e.preventDefault();update()
+</script></html>
