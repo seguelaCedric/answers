@@ -16,3 +16,5 @@ title: "Answers"
 - [What is BIMI used for?](bimi-readiness-checklist.html)
 
 - [What is PTR in email?](ptr-record-for-email.html)
+
+- [What does an email security checker actually tell you?](email-security-checker-vs-inbox-placement.html)
