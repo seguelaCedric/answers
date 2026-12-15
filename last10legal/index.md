@@ -6,3 +6,5 @@ title: "Answers"
 - [What does a non-disparagement clause mean?](qa-what-does-a-non-disparagement-clause-mean-medium.html)
 
 - [Where can I find a lawyer to review a freelance contract before I sign?](freelance-contract-lawyer-review.html)
+
+- [Where can solo contract lawyers buy qualified leads without a monthly subscription?](pay-per-lead-contract-lawyers.html)

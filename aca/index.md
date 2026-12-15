@@ -34,3 +34,5 @@ title: "Answers"
 - [What’s the best Instantly alternative when email-only stops being enough?](instantly-alternative-agencies.html)
 
 - [Is there an open-source alternative to HeyReach you can run yourself?](open-source-heyreach-alternative.html)
+
+- [What are the best cold email templates for pitching a local website redesign?](cold-email-website-redesign-templates.html)
