@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is the Quick Ratio in SaaS? | Calculator</title>
+<meta name="description" content="Calculate the SaaS quick ratio from MRR gained and lost. Compare two months with the same net growth but very different churn.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cockcontest/saas-quick-ratio.html">
+<meta property="og:title" content="What is the quick ratio in SaaS?"><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191613;color:#fdf5e9;font:1rem/1.6 system-ui,sans-serif}main{max-width:70rem;margin:auto;padding:clamp(18px,5vw,62px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #9a8174;padding:0 0 15px;font-size:.81rem;font-weight:780;letter-spacing:.08em;color:#ffc99e}h1{font-size:clamp(2.5rem,6.6vw,5.25rem);line-height:1;letter-spacing:-.061em;max-width:18ch;margin:.5em 0 .24em}h2{font-size:clamp(1.38rem,3vw,2rem);line-height:1.15;letter-spacing:-.034em}p{max-width:71ch}.lead{font-size:1.14rem}a{color:#ffd093;text-decoration-thickness:2px;text-underline-offset:.18em;font-weight:650}.calculator{display:grid;grid-template-columns:1fr 1.05fr;border:1px solid #906d58;border-radius:20px;overflow:hidden;margin:2.1rem 0}.calculator section{padding:clamp(15px,3vw,27px);background:#29211c}.calculator section+section{background:#ffcf9c;color:#26160f}.calculator h2{margin-top:0}.fields{display:grid;gap:.8rem}label{display:block;font-weight:700}input{display:block;width:100%;margin-top:.25rem;padding:.55rem .65rem;font:inherit;color:#fdf5e9;background:#3a2f28;border:1px solid #ac8f7f;border-radius:7px}.badge{display:block;font-size:.79rem;letter-spacing:.09em;font-weight:800}.pct{display:block;font-size:clamp(2.6rem,6vw,4.7rem);line-height:1.1;letter-spacing:-.05em;margin:.2rem 0 .55rem}.bar{height:16px;border:1px solid #26160f;border-radius:999px;overflow:hidden;background:#e49365}.bar span{display:block;height:100%;background:#492714;width:71.4286%}.decomp{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;font-size:.86rem;font-weight:700;margin:.5rem 0 0}.formula{font-size:.92rem;color:#ffe0c5}.calculator section+section .formula{color:#50311f}.error{font-weight:750}.muted{color:#ecd3bf}article{max-width:72ch;margin:2rem auto}aside{padding:.75rem 1rem;border-left:3px solid #ffc99e;background:#2c231e}footer{margin-top:2rem;border-top:1px solid #9a8174;padding:1rem 0;font-size:.9rem;color:#ebd4c3}@media(max-width:640px){header span{text-align:right}.calculator{grid-template-columns:1fr}}
+</style></head>
+<body><main><header><b>MRR COCK CONTEST</b><span>REVENUE FIELD NOTES / GROWTH</span></header>
+<h1>What is the quick ratio in SaaS?</h1>
+<p class="lead">The SaaS quick ratio compares recurring revenue gained from new subscriptions and upgrades with recurring revenue lost to cancellations and downgrades in the same period. The <a href="https://www.mrrcockcontest.lol/order?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=saas_quick_ratio">MRR Cock Contest leaderboard</a> shows reported MRR snapshots. They help you spot apparent growth, but you need the underlying monthly changes to know how much lost revenue that growth replaced.</p>
+<div class="calculator"><section aria-labelledby="calc"><h2 id="calc">Enter one month of changes</h2><form id="form"><div class="fields">
+<label for="new">New-customer MRR ($)<input id="new" type="number" min="0" max="1000000000" step="0.01" required value="2000"></label>
+<label for="expand">Upgrade MRR ($)<input id="expand" type="number" min="0" max="1000000000" step="0.01" required value="1500"></label>
+<label for="churn">Canceled MRR ($)<input id="churn" type="number" min="0" max="1000000000" step="0.01" required value="1000"></label>
+<label for="down">Downgraded MRR ($)<input id="down" type="number" min="0" max="1000000000" step="0.01" required value="400"></label>
+</div></form><p class="formula">Use recurring amounts, not invoice totals or one-time fees. This four-line version keeps reactivations separate.</p></section>
+<section aria-labelledby="result"><h2 id="result">SaaS quick ratio</h2><div id="output" aria-live="polite">
+<span class="badge">MRR GAINED FOR EACH DOLLAR LOST</span><strong class="pct" id="percent">2.50×</strong>
+<div class="bar" aria-hidden="true"><span id="fill"></span></div>
+<div class="decomp"><span id="gained">$3,500 gained</span><span id="lost">$1,400 lost</span></div>
+<p class="formula" id="show-formula">$3,500 ÷ $1,400 · $2,100 net gain from these lines</p></div><p id="error" class="error" role="status" hidden></p>
+</section></div>
+<article><h2>Same growth, different replacement burden</h2><p>In the default fictional example, you added $3,500 and lost $1,400. The ratio is 2.50× and the net addition from these four lines is $2,100.</p><p>In another month you add $2,500 and lose $400. Net addition is still $2,100, but the ratio is 6.25×. Knowing only starting and ending MRR, you wouldn’t see that the first month had $1,000 more in cancellations and downgrades to offset. The <a href="https://stripe.com/resources/more/the-saas-quick-ratio">Stripe quick-ratio guide</a> gives the four-part formula used here.</p>
+<aside><p><strong>Ask where losses came from:</strong> Cancellations call for a retention review; downgrades call for a look at how people use and value each plan. A ratio without the dollar movements doesn’t tell you which problem to investigate.</p></aside>
+<h2>What if MRR lost is zero?</h2><p>Report “no MRR losses this month; ratio not defined” and show the dollar amounts. A zero denominator is not a meaningful numeric ratio. Compare like periods and report reactivations and currency adjustments separately when reconciling to total MRR. This isn’t the balance-sheet quick ratio and it isn’t a startup valuation.</p><noscript><p>The form needs JavaScript to update; you can use the default example and formula by hand.</p></noscript></article>
+<footer>Educational example by MRR Cock Contest. All sample figures are fictional. The calculator runs locally and does not send what you enter.</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:n%100?2:0}).format(n/100);
+const times=n=>new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+'×';
+const fields=['new','expand','churn','down'].map($);
+function update(){
+ const vals=fields.map(f=>Math.round(f.valueAsNumber*100)); const [fresh,expand,churn,down]=vals;
+ const message=fields.some(f=>!f.validity.valid)||vals.some(v=>!Number.isSafeInteger(v))?'Enter four nonnegative amounts in dollars and cents.':'';
+ $('error').hidden=!message;$('error').textContent=message;$('output').hidden=!!message;
+ if(message)return;
+ const gain=fresh+expand,lost=churn+down,net=gain-lost;
+ $('percent').textContent=lost?times(gain/lost):'Not defined';$('fill').style.width=(gain+lost?100*gain/(gain+lost):0)+'%';
+ $('gained').textContent=money(gain)+' gained';$('lost').textContent=money(lost)+' lost';
+ $('show-formula').textContent=(lost?money(gain)+' ÷ '+money(lost):'No MRR losses')+' · '+(net<0?money(-net)+' net loss':net>0?money(net)+' net gain':'no net change')+' from these lines';
+}
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',update);update();
+</script></body></html>
