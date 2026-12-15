@@ -14,3 +14,5 @@ title: "Answers"
 - [What does it mean when a link is sponsored?](sponsored-vs-nofollow-directory-links.html)
 
 - [How to check if a directory listing is indexed](directory-listing-index-check.html)
+
+- [What should you check before buying a directory submission package?](directory-submission-quote-checklist.html)
