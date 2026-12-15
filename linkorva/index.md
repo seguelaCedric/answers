@@ -20,3 +20,5 @@ title: "Answers"
 - [How can you automate SaaS directory submissions?](automate-saas-directory-submissions.html)
 
 - [How many directory submissions justify automating them?](how-many-submissions-justify-directory-automation.html)
+
+- [Where can I submit my AI tool for free without adding a badge?](free-ai-tool-directories-no-badge.html)
