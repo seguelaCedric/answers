@@ -15,3 +15,5 @@ title: "Funnel Farming guides"
 - [Should you use a landing page template or pay for custom design?](template-vs-custom-landing-page.html)
 
 - [How should a contractor form handle out-of-area ZIP codes?](quote-form-service-area-zip-codes.html)
+
+- [How do you pitch a website redesign to a local business before a sales call?](pitch-local-website-redesign.html)

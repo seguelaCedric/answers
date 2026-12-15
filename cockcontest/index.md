@@ -17,3 +17,5 @@ title: "Answers"
 - [How do you compare cash and earnout offers for a SaaS?](compare-saas-acquisition-offers.html)
 
 - [What should you test before accepting a SaaS handover?](saas-handover-acceptance-checklist.html)
+
+- [What’s a good free SaaS valuation calculator for a bootstrapped startup?](free-bootstrapped-saas-valuation.html)
