@@ -14,3 +14,5 @@ title: "Answers"
 - [What are MTA-STS and TLS-RPT?](mta-sts-and-tls-rpt.html)
 
 - [What is BIMI used for?](bimi-readiness-checklist.html)
+
+- [What is PTR in email?](ptr-record-for-email.html)

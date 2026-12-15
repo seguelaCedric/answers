@@ -9,3 +9,5 @@ title: "Funnel Farming guides"
 - [What is message matching?](landing-page-message-match.html)
 
 - [How long should you run an A/B test?](landing-page-ab-test-duration.html)
+
+- [What can you use instead of testimonials on a landing page?](landing-page-proof-without-testimonials.html)

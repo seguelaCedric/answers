@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is PTR in Email? | CyberScore Labs</title>
+<meta name="description" content="Understand PTR and reverse DNS for mail, see a matching example, and identify which provider owns a mismatch.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cyberscore/ptr-record-for-email.html"><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d34;background:#f1faf9;font:1rem/1.6 system-ui,sans-serif}main{max-width:67rem;margin:auto;padding:clamp(17px,5vw,56px)}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #6c9b9d;padding-bottom:14px;color:#0a4f55;font:800 .78rem/1.4 system-ui;letter-spacing:.07em}h1{font-size:clamp(2.45rem,6.6vw,4.9rem);line-height:1;letter-spacing:-.06em;max-width:18ch;margin:.57em 0 .24em}h2{font-size:clamp(1.34rem,3vw,1.9rem);line-height:1.16;letter-spacing:-.03em}.lead{font-size:1.14rem;max-width:73ch}a{color:#075363;text-underline-offset:.2em;font-weight:650}.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #58898a;background:#58898a;gap:1px;border-radius:16px;overflow:hidden;margin:2rem 0}.path div{background:#e2f4ef;padding:clamp(14px,2.4vw,25px)}.path div:nth-child(2){background:#123b45;color:#eafffa}.path b,.path code{display:block}.path b{font-size:.77rem;letter-spacing:.07em;margin-bottom:.3rem}.path code{white-space:normal;overflow-wrap:anywhere;font-weight:750}.case{border:1px solid #86aaa8;border-radius:15px;background:white;padding:clamp(15px,3vw,27px)}.case h2{margin-top:0}label{display:block;font-weight:750}select{font:inherit;max-width:100%;margin:.5rem 0;padding:.6rem;border:1px solid #58898a;border-radius:6px;color:#142d34;background:#f7fcfc}output{display:block;margin:.65rem 0;font-weight:750}.triage{max-width:74ch;margin:2rem auto}.triage code{overflow-wrap:anywhere}footer{margin-top:2rem;border-top:1px solid #92b3b0;padding:1rem 0;color:#385d61;font-size:.9rem}@media(max-width:620px){header span{text-align:right}.path{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><b>CYBERSCORE LABS</b><span>EMAIL DELIVERY / SENDING IP</span></header>
+<h1>What is PTR in email?</h1>
+<p class="lead">A PTR record is reverse DNS: it maps a sending IP address to a hostname. A receiver can then check whether that hostname’s forward DNS includes the original sending IP. <a href="https://www.cyberscorelab.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=email_reverse_dns">CyberScore Labs</a> checks public email authentication records such as SPF, DKIM and DMARC. Keep those domain checks separate from the sending IP’s reverse DNS, which your mail or IP provider may control.</p>
+<div class="path" aria-label="Fictional matching forward and reverse DNS">
+<div><b>01 · SENDING IP</b><code>192.0.2.24</code></div>
+<div><b>02 · PTR HOSTNAME</b><code>outbound.example.test</code></div>
+<div><b>03 · FORWARD ADDRESS</b><code>192.0.2.24</code></div>
+</div>
+<section class="case"><h2>Read a fictional pair of lookups</h2><p>All addresses and hostnames on this page are documentation examples. Changing the option doesn’t perform a lookup.</p>
+<label for="case">Observed result</label><select id="case"><option value="match">Matching forward DNS</option><option value="missing">Missing PTR record</option><option value="wrong">Forward DNS mismatch</option></select>
+<output id="result" aria-live="polite">Match: the forward answer includes the original sending IP. This says nothing by itself about DMARC or inbox placement.</output>
+</section>
+<article class="triage"><h2>Ask the team that owns the actual sending route</h2><p>Start from the sending IP in your provider’s logs or an authorized test message, not your website’s IP or the MX record where you receive mail. If the sending address belongs to a shared mailbox provider, ask that provider. If you run a mail server on an allocated IP, ask whoever controls the IP’s reverse-DNS zone and whoever manages the forward hostname. A change to a domain TXT record won’t repair a mismatched PTR.</p>
+<h2>Check the receiver’s explanation</h2><p><a href="https://support.google.com/mail/answer/81126">Gmail’s sender guidelines</a> call for valid forward and reverse DNS for mail delivered to personal Gmail accounts. Its <a href="https://support.google.com/mail/answer/14229414">sender FAQ</a> identifies a 4.7.23 response as a missing or mismatched PTR. Use the actual provider error and configuration records when assigning the fix, and recheck the same sending route afterward.</p>
+</article><footer>Educational worksheet by CyberScore Labs. No IP scans, DNS queries or mail delivery tests are performed here.</footer></main>
+<script>
+const messages={match:'Match: the forward answer includes the original sending IP. This says nothing by itself about DMARC or inbox placement.',missing:'No PTR: the receiver has no hostname to check. Ask the owner of the IP’s reverse-DNS zone to investigate.',wrong:'Mismatch: the reverse lookup names a host, but that host’s forward answer does not include 192.0.2.24. Have the IP and hostname owners reconcile their records.'};
+const control=document.getElementById('case'), result=document.getElementById('result');
+control.addEventListener('change',()=>result.textContent=messages[control.value]);
+</script></body></html>
