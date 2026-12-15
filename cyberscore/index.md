@@ -6,3 +6,5 @@ title: "Answers"
 - [How do I stop someone from sending emails that look like they come from my business domain?](qa-how-do-i-stop-someone-from-sending-emails-that-look-like-they-come-medium.html)
 
 - [What is the difference between DMARC strict and relaxed alignment modes?](dmarc-alignment.html)
+
+- [What counts as an SPF lookup?](spf-lookup.html)
