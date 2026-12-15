@@ -12,3 +12,5 @@ title: "Answers"
 - [What is considered a sales qualified lead?](b2b-lead-qualification-checklist.html)
 
 - [What is lead response time?](lead-response-time-worksheet.html)
+
+- [What are some effective lead magnets for B2B businesses?](b2b-lead-magnet-checklist.html)

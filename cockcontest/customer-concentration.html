@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Customer Concentration? | SaaS Worksheet</title>
+<meta name="description" content="Group billing accounts by renewal decision-maker and calculate Top 1, Top 3, and upcoming renewal exposure from starting MRR.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cockcontest/customer-concentration.html"><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282018;background:#faf4ea;font:1rem/1.6 system-ui,sans-serif}main{max-width:68rem;margin:auto;padding:clamp(17px,5vw,56px)}header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ac8b70;padding-bottom:14px;color:#76411f;font:800 .78rem/1.4 system-ui;letter-spacing:.07em}h1{font-size:clamp(2.6rem,6.6vw,4.9rem);line-height:1;letter-spacing:-.06em;max-width:18ch;margin:.54em 0 .24em}h2{font-size:clamp(1.34rem,3vw,2rem);line-height:1.15;letter-spacing:-.035em}.lead{font-size:1.15rem;max-width:72ch}a{color:#7d401f;text-underline-offset:.2em;font-weight:650}.work{border:1px solid #c69f80;border-radius:16px;background:#fffdf9;padding:clamp(15px,3vw,26px);margin:2rem 0}.work h2{margin-top:0}.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}.row{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;background:#fff5e9;border:1px solid #d5b79a;border-radius:7px;padding:.65rem}.row label{min-width:0;font-size:.81rem;font-weight:750}.row input:not([type=checkbox]){display:block;width:100%;margin-top:.22rem;padding:.42rem .45rem;font:inherit;color:#282018;background:#fffdf9;border:1px solid #ae805d;border-radius:5px}.row .renew{grid-column:1/-1}.renew input{accent-color:#763b22}.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:14px;overflow:hidden;border:1px solid #ae815c;margin:1.35rem 0 .7rem;gap:1px;background:#ae815c}.compare[hidden]{display:none}.compare div{padding:clamp(12px,2.1vw,22px);background:#fbe2c8}.compare div:last-child{background:#35271f;color:#fff4e9}.compare b,.compare output{display:block}.compare output{font-weight:850;font-size:clamp(1.9rem,4vw,3rem);line-height:1.25;letter-spacing:-.045em;overflow-wrap:anywhere}.tag{font-size:.77rem;letter-spacing:.08em;font-weight:850}.decision{max-width:74ch;margin:2rem auto}.decision h2{margin-top:1.5em}aside{padding:.75rem 1rem;border-left:3px solid #a85830;background:#fbebdc}.error{font-weight:750;color:#982645}footer{margin-top:2rem;border-top:1px solid #ae8f7a;padding:1rem 0;color:#5a4636;font-size:.9rem}@media(max-width:620px){header span{text-align:right}.rows,.compare{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><b>MRR COCK CONTEST</b><span>REVENUE FIELD NOTES / CUSTOMER MIX</span></header>
+<h1>What is customer concentration?</h1>
+<p class="lead">Customer concentration is the share of recurring revenue tied to your biggest customers. Group billing records by the organization that actually makes the renewal decision before calculating the share. The <a href="https://www.mrrcockcontest.lol/order?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=customer_concentration">MRR Cock Contest leaderboard</a> shows reported revenue totals for scale context. It doesn’t tell you the customer mix or when contracts renew.</p>
+<section class="work" aria-labelledby="calc"><h2 id="calc">Combine billing rows that share a renewal decision</h2><p>Use fictional labels or anonymous group IDs, consistent starting-month MRR, and one currency. Flag only the row amounts known to be up for renewal in the next 90 days. Unknown dates aren’t flagged, so report how much is unknown separately. The tool ranks entered groups only; don’t enter an aggregate “other” bucket as if it were one customer.</p>
+<div class="rows" id="rows"></div><noscript><p>Enable JavaScript for the demonstration. The sample below shows the calculation manually.</p></noscript>
+<div class="compare" id="results" aria-live="polite">
+<div><b class="tag">TOP CUSTOMER</b><output id="top">35%</output><span>Of starting MRR</span></div>
+<div><b class="tag">TOP THREE</b><output id="three">62%</output><span>Of starting MRR</span></div>
+<div><b class="tag">KNOWN RENEWALS IN 90 DAYS</b><output id="renewals">52%</output><span>Exposure, not expected churn</span></div>
+</div><p class="error" id="error" role="status" hidden></p><p id="rollup" role="status">Starting MRR: $10,000 across eight groups; $5,200 flagged for upcoming renewal.</p></section>
+<article class="decision"><h2>Why the largest invoice can understate concentration</h2><p>The sample has two billing accounts in Group A: $2,400 and $1,100. If one organization decides both renewals, combine them. Group A represents $3,500 of $10,000 starting MRR, or 35%, rather than 24% from its largest invoice-sized row. Groups B and C contribute $1,700 and $1,000, so the top three together are 62%.</p>
+<aside><p><strong>Exposure isn’t a forecast:</strong> Both A rows and Group B are flagged, giving $5,200 in known upcoming renewals, or 52% of starting MRR. That doesn’t mean the business expects to lose 52%, or that the remaining dates are all confirmed.</p></aside>
+<h2>Check who really owns each decision</h2><p>If two subsidiaries renew independently, keep them separate for renewal planning and note that they share a parent. If the parent signs one agreement, group them for the top-customer view. Normalize annual subscription charges to monthly amounts and exclude one-off fees. See <a href="https://stripe.com/en-mx/resources/more/essential-saas-metrics">Stripe’s guide to SaaS metrics</a> for why the revenue base needs a consistent definition.</p>
+<p>The calculator does not label a result “good” or “bad.” Have the account owner check renewal dates and terms before treating the flags as confirmed exposure.</p></article>
+<footer>Educational example by MRR Cock Contest. Values are fictional by default. This worksheet does not connect to billing or retain entries.</footer>
+</main><script>
+const $=id=>document.getElementById(id);
+const sample=[['A',2400,true],['A',1100,true],['B',1700,true],['C',1000,false],['D',950,false],['E',900,false],['F',750,false],['G',650,false],['H',550,false]];
+sample.forEach(([group,amount,renewal],i)=>{
+ const row=document.createElement('div');row.className='row';
+ row.innerHTML='<label>Group ID '+(i+1)+'<input class="group" maxlength="24" required></label><label>MRR ($)<input class="amount" type="number" step="0.01" min="0" max="1000000000" required aria-label="MRR row '+(i+1)+'"></label><label class="renew"><input class="flag" type="checkbox" aria-label="Renewal in 90 days row '+(i+1)+'"> Known renewal in 90 days</label>';
+ row.querySelector('.group').value=group;row.querySelector('.amount').value=amount;row.querySelector('.flag').checked=renewal;$('rows').append(row);
+});
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:n%100?2:0}).format(n/100);
+const pct=x=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(100*x)+'%';
+function refresh(){
+ let error='',t=0,flagged=0,groups=new Map();
+ for(const row of $('rows').children){
+  const g=row.querySelector('.group').value.trim().toUpperCase(), a=row.querySelector('.amount'), n=Math.round(a.valueAsNumber*100);
+  if(!a.validity.valid||!Number.isSafeInteger(n)||(!g&&n>0)){error='Use nonnegative amounts in dollars and cents and enter a group ID for each positive amount.';break;}
+  if(n>0){t+=n;if(row.querySelector('.flag').checked)flagged+=n;groups.set(g,(groups.get(g)||0)+n);}
+ }
+ if(!error&&!t)error='Enter at least one positive MRR amount to calculate shares.';
+ $('results').hidden=!!error;$('rollup').hidden=!!error;$('error').hidden=!error;$('error').textContent=error;
+ if(error)return;
+ const sorted=[...groups.values()].sort((a,b)=>b-a);
+ $('top').textContent=pct(sorted[0]/t);$('three').textContent=pct(sorted.slice(0,3).reduce((a,b)=>a+b,0)/t);$('renewals').textContent=pct(flagged/t);
+ $('rollup').textContent='Starting MRR: '+money(t)+' across '+groups.size+' '+(groups.size===1?'group':'groups')+'; '+money(flagged)+' flagged for upcoming renewal.';
+}
+$('rows').addEventListener('input',refresh);refresh();
+</script></body></html>

@@ -11,3 +11,5 @@ title: "Answers"
 - [Is ARR the same as run rate revenue?](arr-vs-revenue-run-rate.html)
 
 - [How do I reconcile Stripe payouts?](payouts-vs-revenue.html)
+
+- [What is customer concentration?](customer-concentration.html)
