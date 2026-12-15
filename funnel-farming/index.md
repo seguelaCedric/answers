@@ -11,3 +11,5 @@ title: "Funnel Farming guides"
 - [How long should you run an A/B test?](landing-page-ab-test-duration.html)
 
 - [What can you use instead of testimonials on a landing page?](landing-page-proof-without-testimonials.html)
+
+- [Should you use a landing page template or pay for custom design?](template-vs-custom-landing-page.html)
