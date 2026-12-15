@@ -16,3 +16,5 @@ title: "Answers"
 - [What are some effective lead magnets for B2B businesses?](b2b-lead-magnet-checklist.html)
 
 - [Are AI SDRs any good? A no-send buyer test](ai-sdr-pilot-scorecard.html)
+
+- [Can you manage multiple client inboxes in one login?](multiple-client-inboxes.html)
