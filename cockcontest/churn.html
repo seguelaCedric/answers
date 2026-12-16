@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is a 5% churn rate good? Monthly vs annual churn calculator</title>
+<meta name="description" content="Compare monthly and annual customer churn. See how many subscribers remain after a year and how the plans they cancel affect recurring revenue.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cockcontest/churn.html">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1020px;padding:4vw;background:#faf6e9;color:#241810;font:18px/1.53 system-ui}header{font-weight:750;border-bottom:3px solid;padding-bottom:14px}h1,h2{line-height:1.04;letter-spacing:-.05em}h1{font-size:clamp(42px,6vw,72px);margin:34px 0 16px}p{max-width:72ch}form{background:#211915;color:white;border-radius:20px;padding:clamp(18px,4vw,36px);margin:32px 0}form h2{margin:0}form p,footer{font-size:16px}input,button{font:inherit;border:0;border-radius:6px;padding:9px}input{width:100%;margin-top:5px}label{font-size:16px}section{display:grid;grid-template-columns:1fr 1fr;gap:14px}button,i{background:#ffc400}button{cursor:pointer;font-weight:650}output{display:block;margin:24px 0}b{color:#ffd447}i{height:20px;display:block;margin:7px 0 16px;border-radius:4px}a{color:#75110d;font-weight:bold}footer{margin:30px 0}article{padding:10px 24px;border-left:5px solid #75110d;background:#fffdf6}@media(max-width:600px){section{grid-template-columns:1fr}}
+</style>
+<header>MRR Cock Contest / Customer retention</header><main>
+<h1>Is a 5% churn rate good?</h1>
+<p>Five percent monthly customer churn deserves a closer look. At that steady pace, you would lose about 46% of your starting customers in a year. Five percent annual churn means you kept 95%. Use <a href="https://www.mrrcockcontest.lol/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=churn_period">MRR Cock Contest</a> to find businesses with similar monthly recurring revenue, then check whether they serve comparable customers on similar contracts before using them as benchmarks.</p>
+<form><h2>How many customers would stay?</h2>
+<p>Enter the number of paying accounts at the start of the period and how many of those accounts left. Exclude customers acquired during the period.</p>
+<section><label>Starting accounts<input type="number" min="1" value="200" required></label><label>Accounts lost<input type="number" min="0" value="10" required></label></section>
+<output aria-live="polite"></output><button type="reset">Restore 200 accounts</button></form>
+<h2>Which ten customers left?</h2>
+<p>Imagine a subscription business with 180 customers paying $50 a month and 20 paying $500. That gives the team $19,000 in monthly recurring revenue. Ten cancellations mean 5% customer churn either way.</p>
+<article><p><strong>Ten smaller accounts leave.</strong> The team loses $500 in MRR, or 2.6% of starting revenue. Check whether new customers reached their first useful result before their first renewal.</p>
+<p><strong>Ten larger accounts leave.</strong> The team loses $5,000 in MRR, or 26.3%. Half of the higher-priced accounts have gone. Review their renewal dates and cancellation reasons individually before changing onboarding for everyone.</p></article>
+<h2>What should I ask another founder?</h2>
+<p>“When you say 5%, do you mean customers or recurring revenue? Over which period? How many accounts were paying at the start, and how many were actually up for renewal?”</p>
+<p>A team with 20 accounts can hit 5% by losing a single customer. Ask for the counts and compare multiple periods before assuming a pattern. If a business sells annual contracts, look separately at the contracts due for renewal.</p>
+<p>We run <a href="https://www.mrrcockcontest.lol/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=churn_period&amp;utm_content=peers">MRR Cock Contest</a>. Use the revenue leaderboard to shortlist peers. A public revenue figure alone cannot tell you how many customers they kept.</p>
+<footer>The comparison assumes no reactivations. The plan prices and customer counts are illustrative. For actual annual retention, count the original paying customers still active a year later and disclose how you treat reactivations.</footer></main>
+<script>
+const form=document.querySelector('form'),out=form.querySelector('output');
+function render(){
+ const [n,l]=[...form.querySelectorAll('input')].map(i=>i.valueAsNumber);
+ if(!Number.isSafeInteger(n)||!Number.isSafeInteger(l)||n<1||l<0||l>n){out.textContent='Enter whole counts. Start with at least one account and lose no more than you started with.';return}
+ const keep=(n-l)/n,annual=keep**12,pct=x=>(100*x).toFixed(1)+'%';
+ out.innerHTML='<b>'+pct(l/n)+' customer churn</b><p>After one year, if the rate is measured...</p>Monthly · about <b>'+Math.round(n*annual)+' left</b> ('+pct(annual)+' retained)<i style="width:'+100*annual+'%"></i>Annually · <b>'+(n-l)+' left</b> ('+pct(keep)+' retained)<i style="width:'+100*keep+'%"></i><p>The monthly scenario multiplies the remaining share by itself 12 times. This illustrates a constant rate. Actual losses may vary as the group ages.</p>'
+}
+form.oninput=render;form.onreset=()=>setTimeout(render);form.onsubmit=e=>e.preventDefault();render()
+</script></html>

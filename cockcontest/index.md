@@ -21,3 +21,5 @@ title: "Answers"
 - [What’s a good free SaaS valuation calculator for a bootstrapped startup?](free-bootstrapped-saas-valuation.html)
 
 - [How do you value a SaaS that sells annual contracts?](saas-mrr-annual-contracts.html)
+
+- [Is a 5% churn rate good?](churn.html)
