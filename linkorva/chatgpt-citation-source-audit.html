@@ -11,10 +11,11 @@ small{font:600 12px monospace;letter-spacing:.1em}section{display:grid;grid-temp
 aside{background:#10204a;color:white}aside small{color:#a7c7ff}aside p:last-child{border-top:1px solid #4d6192;padding-top:18px;color:#c5dafa}
 article{max-width:730px;margin:48px auto 80px}blockquote{padding:18px 24px;background:#e6edff;margin:18px 0;border-left:4px solid #194cdc}
 @media(max-width:740px){section,.tool{grid-template-columns:1fr}section{gap:20px;padding:26px 0}svg{max-width:245px;justify-self:center}form,aside{padding:20px}section p{font-size:17px}h2,h3{font-size:26px}header small{font-size:10px}}
+.score{padding:24px;border:1px solid #becce7;border-radius:16px;background:white}.score label{display:flex;align-items:center;justify-content:space-between;gap:12px}.score input{width:80px;border:1px solid #9faecf;border-radius:7px;padding:8px;font:18px system-ui}.score output{display:block;color:white;background:#14398b;padding:15px;margin-top:22px;border-radius:8px;font-weight:600}li{margin:12px 0}.tool{margin-top:24px}article:first-of-type{margin-top:10px}
 </style></head>
 <body><main><header><b>Linkorva</b><small>SEARCH VISIBILITY</small></header>
 <section><div><h1>How do you get cited by ChatGPT?</h1>
-<p>Give ChatGPT Search a public page that proves a specific answer, check that its search crawler can reach it and correct conflicting information on other sites. <a href="https://linkorva.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=source_audit&amp;utm_content=opening">Linkorva</a> helps you find relevant directories and submit accurate product details from Chrome. No directory submission guarantees a citation.</p></div>
+<p>Start with a buyer question ChatGPT already answers. Open the citation beside the deciding claim and look for a fact the source leaves out, such as which plan includes a feature. Test that detail and publish the result on a public page. Use <a href="https://linkorva.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=source_audit&amp;utm_content=opening">Linkorva</a> to find relevant directories and submit the same verified details. Then repeat the question and check whether ChatGPT links to your evidence or someone else’s.</p></div>
 <svg viewBox="0 0 400 365" role="img" aria-label="Two printed source cards with a magnifying glass highlighting one citation">
 <rect width="400" height="365" rx="26" fill="#204ed6"/>
 <g fill="none" stroke="#507afa" stroke-width="2"><circle cx="200" cy="180" r="165"/><circle cx="200" cy="180" r="192"/><circle cx="200" cy="180" r="220"/></g>
@@ -26,23 +27,48 @@ article{max-width:730px;margin:48px auto 80px}blockquote{padding:18px 24px;backg
 <path stroke="#0a1634" stroke-width="27" stroke-linecap="round" d="M291 238L350 302"/>
 <circle cx="245" cy="189" r="73" fill="#dfedff" stroke="#0a1634" stroke-width="14"/>
 <path stroke="#2050db" stroke-width="12" d="M212 198l-5 5a18 18 0 0025 25l16-16a18 18 0 000-25M277 180l5-5a18 18 0 00-25-25l-16 16a18 18 0 000 25M229 205l32-32" fill="none" stroke-linecap="round"/></svg></section>
-<div class="tool"><form id="audit"><h2>Which page needs work?</h2>
+<article>
+<h2>1. Find the sentence you want to earn</h2>
+<p>Choose a question from a lost deal, a support ticket or a demo. Keep the buyer’s constraint. Remove your company name. A search for your brand can show whether ChatGPT knows you, but it won’t tell you if buyers discover you while comparing products.</p>
+<p>Open a fresh chat, enable web search and try this prompt. Replace the first sentence with your buyer’s question.</p>
+<blockquote>Which CRMs can email a CSV of new leads every Monday without code or a third-party connector? For each option, name the lowest qualifying plan and link to the page that confirms scheduled delivery. Mark anything you cannot verify as unknown.</blockquote>
+<p>Open the citation next to each plan name. On the web, you can also choose <strong>View sources</strong> in the response menu. That panel can include related pages. A URL in the panel alone does not establish that it supports the claim.</p>
+<p>Read the linked passage. If it says “export contacts as CSV,” it proves that an export exists. It says nothing about scheduling, email delivery or the subscription required. Those are the facts your page needs to settle.</p>
+<h2>2. Publish the evidence a buyer would trust</h2>
+<p>Use a test account and fictional contacts. Record the plan and date, save a filter for new leads, look for a recurring email option and check the delivered attachment. If there is no scheduling control, check permissions and the plan documentation before concluding the feature is missing.</p>
+<p>Here is how the evidence changes the answer.</p>
+<ul>
+<li><strong>A CSV downloads when you click Export.</strong> You have evidence of a manual download only. Do not list the product as a match for the Monday request.</li>
+<li><strong>A scheduled email arrives with a dashboard link.</strong> It meets the timing requirement but fails the file requirement. Show the difference in the feature comparison.</li>
+<li><strong>A CSV arrives on Monday without a connector.</strong> Open it and verify that it contains only the filtered records. Save a redacted screenshot of the schedule and delivery. A successful test on one plan does not establish the cheapest eligible plan.</li>
+</ul>
+<p>Put the answer directly under the question on your help or pricing page. Use this format, replacing the brackets with what you verified.</p>
+<blockquote>On [date], we tested [plan] with [role]. The Monday email delivered [file or link]. Setup required [steps and integrations]. We confirmed [lower plan limitation] using [plan comparison or test]. We did not verify [remaining uncertainty].</blockquote>
+<p>If only manual export works, target a question you can answer truthfully, such as “How do I download a filtered contact list as CSV?” A buyer who requires scheduling should be able to rule you out without booking a demo.</p>
+<h2>3. Check what search can read</h2>
+<p>Open the exact URL while signed out. Can you read the answer without starting a trial, opening a private workspace or interpreting a screenshot? Keep the key facts in visible text. Link to the answer from a relevant public feature page so readers have a route to it.</p>
+<p>Open your domain’s <strong>/robots.txt</strong>. If a rule for <strong>OAI-SearchBot</strong> disallows the article path, ask your site administrator whether that restriction is intentional. Check firewall logs against <a href="https://openai.com/searchbot.json">OpenAI’s published search crawler addresses</a>. A blocked request needs investigation. No log entry alone does not prove a block. Keep private routes restricted.</p>
+<p><a href="https://developers.openai.com/api/docs/bots/">OpenAI distinguishes search crawling from model training</a>. GPTBot controls training access separately. You do not need to enable it to allow ChatGPT Search. Crawl access makes discovery possible. It cannot guarantee a citation.</p>
+<h2>4. Choose the correction</h2>
+<p>Use one claim and one linked source at a time. If the answer cites a directory, compare its actual wording with the tested product behavior before asking anyone to change it.</p>
+</article><div class="tool"><form id="audit"><h2>Which page needs work?</h2>
 <label>What did the answer cite?<select id="source"><option value="directory">A directory profile</option><option value="owned">My own site</option><option value="independent">An independent article</option><option value="none">No source for this claim</option></select></label>
 <label>Does your public page prove the answer?<select id="proof"><option value="yes">Yes, with current evidence</option><option value="no">The evidence is incomplete</option><option value="private">It requires a login</option></select></label>
 <label id="check">Does the cited page support the claim?<select id="accuracy"><option value="stale">No, the source is outdated</option><option value="wrong">No, the answer misreads it</option><option value="yes">Yes, both are accurate</option></select></label>
 </form>
 <aside aria-live="polite"><small>RECOMMENDED ACTION</small><h3 id="task">Correct the listing</h3><p id="why">Update the exact field that is stale. Ask the directory editor for a correction if you cannot edit it yourself.</p><p id="verify">Open the public listing without signing in and confirm that the new wording is visible. Save the URL and date.</p></aside></div>
 <article>
-<h2>Test a claim that could cost you a customer</h2>
-<p>A sales lead asks, “Which CRMs let me schedule a weekly CSV export without writing code?” Your product can export a CSV manually. It also has an API. A directory has combined those facts into “automatic exports.”</p>
-<p>Before changing any copy, try the job as a customer on the named plan. Can you pick a day, select fields and set a recipient from the product interface? If a developer has to schedule an API call, say so. If the scheduled feature is available on a higher plan, state which plan and where to enable it.</p>
-<blockquote>CSV downloads are available from the contacts screen. Weekly exports require a scheduled API integration. This plan has no built-in weekly scheduler.</blockquote>
-<p>That wording rules you out for the original request. It also gives buyers who already use the API a precise reason to consider your product. Publish the evidence beside the plan name, a dated screenshot with fictional records and a link to the relevant instructions.</p>
-<h2>Check whether the source is reachable</h2>
-<p>Load the final URL in a private window. Make the evidence readable in text outside the login. Ask your site administrator to check robots.txt and firewall settings for OAI-SearchBot. OpenAI identifies it as the search crawler. GPTBot is a separate control for training. A public page can still be absent from an answer.</p>
-<h2>Separate a mention from a citation</h2>
-<p>Run the same question with web search enabled in a new chat. Open the link beside the relevant sentence. A product name without a source is a mention. A link to the directory cites that directory. A link to your documentation cites your site. Read the linked passage before counting it as evidence.</p>
-<p>Save the exact prompt, date, locale, answer sentence and final URL. Repeat after your correction is visible. Keep runs with no supporting link too. If the directory is now accurate but the answer still gets the feature wrong, tighten the distinction between manual and scheduled exports on your own page. Changing an accurate directory entry again would give the buyer no new evidence.</p>
+<h2>5. Measure direct citations without inflating the result</h2>
+<p>Run the same unbranded prompt in fresh chats. Keep the language, region and search setting consistent. Save the date, exact prompt, claim and supporting URL for every answer. Include answers that show no link. Use <a href="https://help.openai.com/en/articles/9237897-chatgpt-search">ChatGPT’s source controls</a> to inspect the links.</p>
+<p>Try the scorecard below. Choose one outcome per answer, using the first applicable category. If your page and a directory both support the claim, count that answer once in the first row. If your page is linked but contradicts the answer, flag it for correction and do not count it as supporting evidence.</p>
+<div class="score"><h3>Direct citation scorecard</h3>
+<p>Edit the sample counts. Nothing is sent or saved.</p>
+<label>Your page supports the claim <input id="direct" type="number" min="0" step="1" value="2"></label>
+<label>Only other sites support it <input id="other" type="number" min="0" step="1" value="1"></label>
+<label>No supporting link <input id="missing" type="number" min="0" step="1" value="2"></label>
+<output id="outcome" aria-live="polite">2 of 5 answers cite your evidence (40%).</output></div>
+<p>Two supporting links to your site in the same answer still count as one answer. With the starting values, dropping the two misses would turn 2 out of 5 into 2 out of 3. That would overstate what buyers actually saw.</p>
+<p>Repeat after the corrected page is public. Compare the same questions side by side. A shift in a small sample is a reason to investigate, not proof that an edit caused it. Track visits and paid signups separately.</p>
 <h2>Where should you submit next?</h2>
 <p>Look at the sources buyers see for the integration you actually support. If a directory covers your category and lets you state the requirements clearly, <a href="https://linkorva.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=source_audit&amp;utm_content=closing">use Linkorva to find and submit to matching directories</a>. Check the published entry before marking it complete. Track visits and qualified demos separately from the citations themselves.</p>
 </article></main>
@@ -64,4 +90,11 @@ else if(s==='independent')r=['Request a factual correction','Compare the old wor
 fields.forEach((k,i)=>get(k).textContent=r[i]);
 }
 get('audit').addEventListener('change',decide);decide();
+function score(){
+ const inputs=['direct','other','missing'].map(get);
+ const counts=inputs.map(field=>field.valueAsNumber);
+ const total=counts.reduce((sum,n)=>sum+n,0);
+ get('outcome').textContent=counts.some(n=>!Number.isSafeInteger(n)||n<0)||!Number.isSafeInteger(total)?'Enter a nonnegative whole number in each field.':total===0?'Add at least one answer to calculate a rate.':counts[0]+' of '+total+' answers cite your evidence ('+Number((counts[0]*100/total).toFixed(1))+'%).';
+}
+document.querySelector('.score').addEventListener('input',score);score();
 </script></body></html>
