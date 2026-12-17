@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Check Website Security | CyberScore Labs</title>
+<meta name="description" content="Ask your website agency for a security check you can verify. Compare report dates, scope and retest evidence with a private checklist.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cyberscore/website-agency-security-check.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#142744;font:18px/1.6 system-ui,sans-serif}
+header{background:#0b203f;color:white;position:relative;overflow:hidden}main,.hero{width:min(90%,880px);margin:auto}.hero{padding:48px 0;position:relative}svg{position:absolute;height:100%;right:-6%;top:0;width:46%;opacity:.66}h1,h2{line-height:1.13;letter-spacing:-.036em}h1{font-size:clamp(34px,5vw,56px);max-width:75%;margin:16px 0 0;text-wrap:balance}.brand,small{font:bold 13px/1.5 system-ui;letter-spacing:2px;color:#75efcf;text-transform:uppercase}main{padding:12px 0 64px}a{color:#134db5;text-underline-offset:3px}section{margin:32px 0;background:white;padding:clamp(18px,4vw,36px);border:1px solid #d5e0ec;border-radius:20px}section h2{margin:6px 0}small{color:#126454}label{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid #dee5ee;cursor:pointer}input{width:21px;height:21px;flex-shrink:0;accent-color:#126454}output{display:block;background:#e3f7ef;border-left:4px solid #15806b;padding:18px;margin-top:12px}h2{margin-top:38px}button{background:white;border:1px solid #73869d;padding:10px 16px;border-radius:9px;color:#142744;font:inherit;cursor:pointer;margin-top:12px}footer{font-size:15px;margin-top:32px} @media(max-width:650px){h1{max-width:100%}.hero{padding:30px 0}svg{opacity:.18;width:85%}body{font-size:17px}}@media print{button,svg{display:none}header,.brand{background:white;color:black}section{break-inside:avoid}}
+</style></head>
+<body><header><svg viewBox="0 0 400 320" aria-hidden="true"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#7199c9" opacity=".28"/></pattern><linearGradient id="beam"><stop stop-color="#57f7d7" stop-opacity="0"/><stop offset="1" stop-color="#57f7d7" stop-opacity=".5"/></linearGradient></defs><rect width="400" height="320" fill="url(#grid)"/><g transform="translate(225 160)" stroke="#5fe4df" fill="none"><circle r="144"/><circle r="104"/><circle r="62"/><path d="M0 0L-16 -143A144 144 0 0 1 124 -73Z" fill="url(#beam)"/><circle cx="60" cy="-61" r="7" fill="#95ffe2"/><circle cx="60" cy="-61" r="16"/><circle cx="28" cy="38" r="5" fill="#95ffe2"/></g></svg><div class="hero"><div class="brand">CyberScore Labs</div><h1>How can I have my website checked for security vulnerabilities?</h1></div></header>
+<main><p>Start with a free <a href="https://www.cyberscorelab.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=agency_evidence&amp;utm_content=opening">CyberScore Labs</a> check for a site you own or have permission to assess. You’ll get an outside view of your website, email and servers, with a grade and fixes you can send to IT. Ask your agency for its latest dated report and compare the web addresses it covered with the ones customers use today. If people sign in or book appointments, ask who reviewed access to their private records. A public check cannot settle that question.</p>
+<h2>Did the agency check the site you use today?</h2>
+<p>Suppose your agency checked the main website in March. In April, you moved appointments to a booking provider. The agency sends you the March report when you ask whether bookings are secure.</p>
+<p>The March report can still tell you what the agency reviewed then. It says nothing about the new service. Ask the agency to confirm how it connected the booking form and ask the provider for a summary of its own review. If the provider controls the service, get its permission before commissioning any testing there.</p>
+<section><small>Agency review</small><h2>What evidence do you have?</h2>
+<p>Tick only what you can confirm in writing. The next request changes as you go. Your answers stay on this page.</p>
+<form id="review">
+<label><input type="checkbox">The report identifies the live website and lists any excluded services.</label>
+<label><input type="checkbox">The review covers the latest changes to forms, sign-in or booking.</label>
+<label><input type="checkbox">For each private area, someone reviewed who can see customer records, or there are no private areas.</label>
+<label><input type="checkbox">Each open finding has a responsible person and a target date, or there are no open findings.</label>
+<label><input type="checkbox">Each reported fix has a dated retest result, or no fixes were needed.</label>
+<output id="next" aria-live="polite">Ask for the exact addresses reviewed and a list of exclusions.</output>
+<button type="reset">Clear answers</button></form></section>
+<h2>What should I ask for when a fix is marked complete?</h2>
+<p>Request the date, the affected page or service, what changed and the result of a repeat check. If the original issue appeared in CyberScore Labs, <a href="https://www.cyberscorelab.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=agency_evidence&amp;utm_content=closing">run the public check again</a> on the same authorized address. Compare that specific finding. An improved overall grade alone cannot confirm the fix.</p>
+<p>For a private booking issue, ask the reviewer to confirm that customers can see only their own appointments. Request a summary using fictional records. Keep real customer information and passwords out of the report.</p>
+<h2>When should I hire a specialist?</h2>
+<p>If no one can explain how access to sensitive records was reviewed, ask an independent application security specialist for a written scope, agreed test boundaries and a retest. If the only gap is a missing report date, ask for that date first.</p>
+<footer>Further reading from the <a href="https://www.ftc.gov/system/files/attachments/vendor-security/cybersecurity_sb_vendor-security.pdf">Federal Trade Commission on vendor security</a>.</footer></main>
+<script>
+const form=document.querySelector('#review'), boxes=Array.from(form.querySelectorAll('input')), result=document.querySelector('#next');
+const prompts=[result.textContent,'Ask what changed after the review and who checked the new workflow.','Request an access review summary from the provider responsible for the private area.','Ask for a named owner and target date for every unresolved finding.','Ask for dated retest evidence for the fixes marked complete.','Keep the evidence together. Follow up on open items and review again after changes. This checklist cannot certify security.'];
+function update(){const i=boxes.findIndex(box=>!box.checked);result.textContent=prompts[i<0?5:i]}
+form.addEventListener('change',update);form.addEventListener('reset',()=>{result.textContent=prompts[0]});update();
+</script></body></html>
