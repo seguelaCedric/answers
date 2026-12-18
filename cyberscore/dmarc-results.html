@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Does a DMARC Checker Do? | Read Your Email Results</title>
+<meta name="description" content="Compare a DMARC policy with a received message. Learn why a legitimate invoice can pass authentication and still land in spam, and what to ask IT next.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cyberscore/dmarc-results.html">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142744;background:#f4f7fb;font:17px/1.6 system-ui}main,article{max-width:976px;margin:auto;padding:40px 24px}header{background:#0b203f;color:white;border-top:6px solid #75efcf}small{font:bold 12px monospace;letter-spacing:1.6px;color:#134db5}header small,header a,aside small{color:#75efcf}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.07;max-width:820px;margin:18px 0}p{max-width:78ch}header p{color:#e0e9fa;margin-bottom:0}section{display:grid;grid-template-columns:1.2fr 1fr;border-radius:20px;overflow:hidden;background:white;box-shadow:0 10px 35px #0e23410d}form,aside{padding:30px}aside{background:#143c70;color:white}label{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe6ef;padding:12px 0;font-size:15px;font-weight:550}input{font:600 16px system-ui;color:#142744;background:#f1f5fa;border:1px solid #c9d6e5;border-radius:7px;padding:8px;width:98px;text-align:right}button{background:none;border:none;color:#065d56;text-decoration:underline;cursor:pointer;font:inherit;padding:12px 0 0}h2{font-size:26px;letter-spacing:-.03em;line-height:1.22;margin:30px 0 12px}aside h2{margin:14px 0}aside p,form p{font-size:15px}b{display:block;font-size:14px;margin-top:22px}i{display:block;background:#34527c;height:12px;border-radius:4px;overflow:hidden;margin:6px 0}em{display:block;height:100%;background:#90f4d4}a{color:#126454;text-underline-offset:3px}article{padding:10px 0} @media(max-width:720px){section{grid-template-columns:1fr}form,aside{padding:20px}main{padding:26px 18px}body{font-size:16px}}
+
+select{width:100%;margin-top:7px;padding:12px;border:1px solid #becfe3;border-radius:8px;font-size:16px;background:#f4f7fb;color:#142744}label{display:block}aside h2{font-size:29px}aside p{font-size:16px}code{font-size:.94em;color:#10498c;background:#e4effb;padding:2px 4px}header code{background:#19395c;color:#b9ffea}
+</style></head>
+<body><header><main><small>CYBERSCORE LABS / EMAIL SECURITY</small><h1>What does a DMARC checker do?</h1>
+<p>A DMARC checker reads your domain’s public email policy and tells you how you’ve asked receiving servers to handle messages that fail DMARC. Check the domain after the @ in your invoice sender address with <a href="https://www.cyberscorelab.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=dmarc_results&amp;utm_content=opening">CyberScore Labs</a> to see DMARC alongside SPF and DKIM records. If the checker shows <code>p=reject</code> but a customer finds the invoice in spam, open the received message and look for <code>dmarc=pass</code>. A pass rules out a DMARC failure for that copy. Start with the recipient’s spam filter before changing your domain policy.</p></main></header>
+<main><section><form><small>01 / READ THE TWO RESULTS</small>
+<label>Policy for the sending domain<select id="policy"><option value="reject">Reject</option><option value="quarantine">Quarantine</option><option value="none">None</option><option value="unknown">Unknown or missing</option></select></label>
+<label>Recipient’s DMARC result<select id="auth"><option value="pass">Pass</option><option value="fail">Fail</option><option value="unknown">Missing or unclear</option></select></label>
+<label>Where did the email go?<select id="where"><option value="spam">Spam folder</option><option value="inbox">Inbox</option><option value="missing">Never arrived</option></select></label>
+<button type="reset">Restore invoice example</button></form>
+<aside aria-live="polite"><small>02 / WHAT TO CHECK NEXT</small><h2 id="answer"></h2><p id="action"></p><p id="meaning"></p></aside></section>
+<article><h2>Where do I find the two results?</h2>
+<p><strong>Domain policy.</strong> Send a dummy invoice through the same billing system to a mailbox you control. If the visible From address is billing@shop.example, look up shop.example. Use the policy that applies to that exact domain. If the address uses a subdomain and the checker only shows a parent record, ask IT to confirm the effective policy before choosing an option.</p>
+<p><strong>Message result.</strong> In the receiving mailbox, open the message’s original source or full headers. Find the Authentication-Results added by your receiving service. Look for DMARC and the domain shown next to header.from. If you see conflicting results or can’t identify the trusted receiving service, choose “Missing or unclear”. Keep the headers private. This guide only uses your selections.</p>
+<h2>How can an invoice pass SPF and still fail DMARC?</h2>
+<p>Suppose the return address belongs to mailer.example and the invoice shows shop.example as the sender. SPF can pass for mailer.example and a valid DKIM signature can also belong to mailer.example. Neither domain matches shop.example. With no other aligned pass, DMARC fails.</p>
+<p>Change the recipient result above to <strong>Fail</strong>. Ask the billing provider whether it can sign with your visible sender domain. After configuration, send a fresh test. A passing DKIM signature for shop.example can satisfy DMARC even when the return address stays with the provider. A public key in DNS alone cannot tell you whether the provider used it.</p>
+<h2>Why did a failing message reach the inbox?</h2>
+<p>Choose <strong>None</strong> and <strong>Inbox</strong> with the failed result. The domain owner hasn’t requested quarantine or rejection. Switching the policy to Reject changes the request. The receiving service still makes the delivery decision using additional evidence. The <a href="https://www.rfc-editor.org/rfc/rfc9989.html">DMARC standard</a> explains receiver handling.</p>
+<p>If the invoice never arrived, don’t borrow a pass from another message. Find the billing system’s delivery event for that recipient and time. A rejection notice can explain what happened before anyone had a message to inspect.</p>
+<h2>What should I send to IT?</h2>
+<p>“Our invoice test from shop.example reached spam. The domain policy shows reject. The receiving service reported DMARC pass for shop.example. Can you check the filtering reason for this message ID and timestamp?”</p>
+<p><a href="https://www.cyberscorelab.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=dmarc_results&amp;utm_content=closing">Check the invoice domain’s public email settings</a> and pair that report with one test per sending system. A passing invoice tells you nothing about a newsletter sent through another provider.</p></article></main>
+<script>
+const get=id=>document.getElementById(id),form=document.querySelector('form');
+function update(){
+const p=get('policy').value,r=get('auth').value,w=get('where').value;
+get('auth').disabled=w==='missing';
+get('meaning').textContent=({reject:'Reject asks receivers to refuse failing messages. The receiver makes the final decision.',none:'None requests no special handling for a failure. Independent filtering still applies.',quarantine:'Quarantine asks receivers to treat failing mail as suspicious. Placement can vary.',unknown:'Ask IT to verify the effective policy. A missing lookup alone cannot establish what the receiver saw.'})[p];
+let title,action;
+if(w==='missing'){title='Check the delivery log';action='Find the event for this recipient and timestamp. Ask for the SMTP response or message trace before diagnosing authentication.'}
+else if(r==='unknown'){title='Confirm the receiver’s result';action='Ask the receiving administrator for the DMARC result on this exact message. A DNS record cannot supply that result.'}
+else if(r==='fail'){title='Check sender alignment';action='Compare the visible From domain with the domains that passed SPF or DKIM. Ask the provider for aligned signing and repeat the test.'}
+else if(w==='spam'){title='Check the spam filter';action='This copy passed DMARC. Ask the receiving team for the filtering reason using the message ID and time. Keep the current policy while investigating.'}
+else{title='This copy passed';action='Record the sender, time and result. Test your other sending systems separately before drawing a domain-wide conclusion.'}
+get('answer').textContent=title;get('action').textContent=action}
+form.onchange=update;form.onreset=()=>setTimeout(update);update()
+</script></body></html>
