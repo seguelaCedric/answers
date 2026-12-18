@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MRR vs ARR | How Many Customers Until Your ARR Goal?</title>
+<meta name="description" content="Convert active subscriptions into monthly and annual recurring revenue. See how many new customers you need to reach an ARR target after cancellations.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cockcontest/mrr-target.html">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282018;background:#faf4ea;font:17px/1.6 system-ui}main,article{max-width:976px;margin:auto;padding:40px 24px}header{background:#302017;color:white;border-top:6px solid #ffcd84}small{font:bold 12px monospace;letter-spacing:1.6px;color:#76411f}header small,header a,aside small{color:#ffcd84}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.07;max-width:820px;margin:18px 0}p{max-width:78ch}header p{color:#e0e9fa;margin-bottom:0}section{display:grid;grid-template-columns:1.2fr 1fr;border-radius:20px;overflow:hidden;background:white;box-shadow:0 10px 35px #0e23410d}form,aside{padding:30px}aside{background:#59331f;color:white}label{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe6ef;padding:12px 0;font-size:15px;font-weight:550}input{font:600 16px system-ui;color:#282018;background:#f1f5fa;border:1px solid #c9d6e5;border-radius:7px;padding:8px;width:98px;text-align:right}button{background:none;border:none;color:#065d56;text-decoration:underline;cursor:pointer;font:inherit;padding:12px 0 0}h2{font-size:26px;letter-spacing:-.03em;line-height:1.22;margin:30px 0 12px}aside h2{margin:14px 0}aside p,form p{font-size:15px}b{display:block;font-size:14px;margin-top:22px}i{display:block;background:#34527c;height:12px;border-radius:4px;overflow:hidden;margin:6px 0}em{display:block;height:100%;background:#90f4d4}a{color:#76411f;text-underline-offset:3px}article{padding:10px 0} @media(max-width:720px){section{grid-template-columns:1fr}form,aside{padding:20px}main{padding:26px 18px}body{font-size:16px}}
+
+h1,h2{font-family:Georgia,serif}header p{color:#fbf0df}aside h2{font-size:38px}aside p{font-size:17px}em{background:#ffcd84}i{background:#98664b}input{background:#faf4ea;color:#282018;width:110px}aside strong{font:600 19px system-ui}
+</style></head>
+<body><header><main><small>MRR COCK CONTEST / FOUNDER TOOLS</small><h1>What is the difference between MRR and ARR?</h1>
+<p>MRR is the monthly value of your active subscriptions. ARR is that same monthly amount multiplied by 12. At $8,000 MRR you’re running at $96,000 ARR, even if an annual prepayment made this month’s bank deposits much larger. Enter <strong>$8,000</strong> in <a href="https://www.mrrcockcontest.lol/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=mrr_target&amp;utm_content=opening">MRR Cock Contest</a> to preview your rank against founders who share their monthly revenue on X. To reach $100,000 ARR, you’d need four more customers paying $100 a month if everyone else stays.</p></main></header>
+<main><section><form onsubmit="return false"><small>01 / YOUR SUBSCRIPTIONS</small>
+<label>Active MRR today ($)<input type="number" step=".01" min="0" value="8000"></label>
+<label>ARR goal ($)<input type="number" step=".01" min=".01" value="100000"></label>
+<label>Monthly price per new customer ($)<input type="number" step=".01" min=".01" value="100"></label>
+<label>MRR ending before your target date ($)<input type="number" step=".01" min="0" value="0"></label>
+<button type="reset">Restore sample business</button></form>
+<aside aria-live="polite"><small>02 / DISTANCE TO GOAL</small><h2 id="goal"></h2><strong id="today"></strong><p id="after"></p><i><em id="bar"></em></i><p id="final"></p></aside></section>
+<article><h2>Which payments belong in MRR?</h2>
+<p>Pick a date and export your active subscriptions. Count each one once at its recurring price after discounts. Divide a prepaid annual subscription by 12. Keep installation charges, taxes and one-time purchases out of the total.</p>
+<p>Suppose 60 customers pay $100 a month and 20 pay $1,200 a year. The monthly group contributes $6,000. The annual group contributes $24,000 divided by 12, or $2,000 a month. If every annual customer renews today and the monthly customers also pay today, you collect $30,000. Your MRR remains $8,000. The renewal payments cover the coming year.</p>
+<h2>How much MRR is $100,000 ARR?</h2>
+<p>Divide $100,000 by 12. The result is $8,333.333… per month. If you track cents, $8,333.33 falls four cents short over a year. The first monthly amount that clears the goal is $8,333.34.</p>
+<p>Now test the actual plan price. Three new $100 subscriptions bring you to $8,300 MRR, or $99,600 ARR. Four bring you to $8,400 MRR, or $100,800 ARR. A rounded percentage on a dashboard can hide the difference between needing one more sale and reaching your goal.</p>
+<h2>What if a customer has already canceled?</h2>
+<p>Use the date paid access ends. If a $100 subscription is active today but ends before your target date, put 100 in the last field. Your starting point for the goal drops to $7,900 a month. You now need five new customers. If the subscription has already ended and you removed it from today’s MRR, leave it out of that field to avoid subtracting it twice.</p>
+<p>The calculator assumes all new customers pay the same recurring price and stay active through the target date. If you sell a $1,080 annual plan, enter $90 as its monthly price. For mixed plans, add up the monthly contribution of the deals you expect to close and check that total against the gap.</p>
+<h2>Which number should I share?</h2>
+<p>Report your current MRR with the snapshot date. Label the higher figure as a goal until the subscriptions are active. ARR describes the current pace of recurring sales. It can’t tell you how much cash you collected last year or how many customers will renew.</p>
+<p><a href="https://www.mrrcockcontest.lol/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=mrr_target&amp;utm_content=closing">Preview your rank with today’s MRR</a> and compare founders reporting similar time periods. Public posts are self-reported, so use your own billing records to confirm a milestone.</p></article></main>
+<script>
+const form=document.querySelector('form'),get=id=>document.getElementById(id),money=c=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+function update(){
+const v=Array.from(form.querySelectorAll('input'),i=>Math.round(i.valueAsNumber*100)),[m,g,p,l]=v;
+if(!form.checkValidity()||v.some(x=>!Number.isFinite(x)||x>1e12)||l>m){get('goal').textContent='Check your figures';get('today').textContent='Enter amounts in dollars and cents. Ending MRR cannot exceed active MRR.';get('after').textContent=get('final').textContent='';get('bar').style.width='0';return}
+const base=m-l,gap=Math.max(0,Math.ceil(g/12)-base),n=Math.ceil(gap/p),end=base+n*p;
+get('goal').textContent=n?n.toLocaleString('en-US')+' new customer'+(n===1?'':'s'):'Goal covered';
+get('today').textContent=money(m*12)+' ARR today';
+get('after').textContent='After scheduled losses, '+money(base)+' MRR leaves a monthly gap of '+money(gap)+'.';
+get('bar').style.width=Math.min(100,1200*base/g)+'%';
+get('final').textContent='With those sales: '+money(end)+' MRR · '+money(end*12)+' ARR';
+}form.oninput=update;form.onreset=()=>setTimeout(update);update()
+</script></body></html>
