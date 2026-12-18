@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can I Sell My Open-Source Project? | Setup Planner</title>
+<meta name="description" content="Choose what to sell alongside a public repo. Use a weekly capacity planner to decide how many installations you can promise and what to include in a download.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/funnel-farming/paid-release-planner.html">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#25173e;background:#f8f6f1;font:17px/1.6 system-ui}main,article{max-width:976px;margin:auto;padding:40px 24px}header{background:#241444;color:white;border-top:6px solid #ceff70}small{font:bold 12px monospace;letter-spacing:1.6px;color:#5c33bb}header small,header a,aside small{color:#ceff70}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.07;max-width:820px;margin:18px 0}p{max-width:78ch}header p{color:#e0e9fa;margin-bottom:0}section{display:grid;grid-template-columns:1.2fr 1fr;border-radius:20px;overflow:hidden;background:white;box-shadow:0 10px 35px #0e23410d}form,aside{padding:30px}aside{background:#4b288a;color:white}label{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe6ef;padding:12px 0;font-size:15px;font-weight:550}input{font:600 16px system-ui;color:#25173e;background:#f1f5fa;border:1px solid #c9d6e5;border-radius:7px;padding:8px;width:98px;text-align:right}button{background:none;border:none;color:#065d56;text-decoration:underline;cursor:pointer;font:inherit;padding:12px 0 0}h2{font-size:26px;letter-spacing:-.03em;line-height:1.22;margin:30px 0 12px}aside h2{margin:14px 0}aside p,form p{font-size:15px}b{display:block;font-size:14px;margin-top:22px}i{display:block;background:#34527c;height:12px;border-radius:4px;overflow:hidden;margin:6px 0}em{display:block;height:100%;background:#90f4d4}a{color:#5c33bb;text-underline-offset:3px}article{padding:10px 0} @media(max-width:720px){section{grid-template-columns:1fr}form,aside{padding:20px}main{padding:26px 18px}body{font-size:16px}}
+
+#slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}#slots span{background:#ceff70;color:#241444;font:bold 16px monospace;text-align:center;padding:15px 0;border-radius:6px}#slots .later{background:transparent;color:white;border:1px dashed #cebffe}aside h2{font-size:32px}
+</style></head>
+<body><header><main><small>FUNNEL FARMING / SOFTWARE SALES</small><h1>Can I sell my open-source project?</h1>
+<p>Yes. You can charge for a release while buyers keep the rights their open-source license gives them, including redistribution. To find something worth paying for, watch a new user install your project. If they spend an hour mapping spreadsheet columns before their first successful import, sell a ready-made mapping kit or offer to configure it for them. <a href="https://funnel-farming.com/asset-farming/starter-kit?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=install_slots&amp;utm_content=opening">Funnel Farming</a> gives you a setup video and 20 prompts to choose a buyer, build that kit and write the sales page.</p></main></header>
+<main><section><form onsubmit="return false"><small>01 / WEEKLY SETUP PLANNER</small>
+<label>Hours available this week<input type="number" min="0" max="168" step=".25" value="6"></label>
+<label>Hours reserved for existing users and fixes<input type="number" min="0" max="168" step=".25" value="2"></label>
+<label>Minutes per new customer, including follow-up<input type="number" min="1" value="60"></label>
+<label>Customers requesting setup<input type="number" min="0" value="6"></label>
+<button type="reset">Restore sample week</button></form>
+<aside aria-live="polite"><small>02 / WHAT YOU CAN PROMISE</small><h2 id="count"></h2><div id="slots" aria-hidden="true"></div><p id="plan"></p><p id="balance"></p></aside></section>
+<article><h2>What would a store owner pay for?</h2>
+<p>Imagine your free tool validates a product catalog. The store exports columns called “Item No.” and “Sale price”, but the tool expects “sku” and “price”. A paid download could include a saved mapping, a sample catalog, the expected error report and a two-minute walkthrough.</p>
+<p>Give a tester three fictional rows. Use SKU A1 twice and leave the third SKU empty. Ask them to produce a report identifying the duplicate and the missing ID, correct both problems and rerun the import in a test environment. If they can do it with your download alone, you have a repeatable package. If each shop uses different price rules, quote setup separately.</p>
+<h2>How many customers can you help this week?</h2>
+<p>Time one installation from the first customer email through the final check. Include preparation, the call and follow-up. If that takes 60 minutes and you have six hours with two reserved for existing customers, you can fit four installations. With six requests, offer the remaining two a later date or the self-service kit if it fits their store.</p>
+<p>Change the estimate to 90 minutes. Four hours now cover two installations with an hour left. A third would take you 30 minutes into the time you promised existing users. The planner assumes one person and flexible appointment times. Check actual calendar openings before offering dates.</p>
+<h2>What rights does the customer get?</h2>
+<p><strong>A paid release.</strong> Check the license for every component you distribute. For example, the <a href="https://opensource.org/license/mit">MIT license</a> requires the copyright and permission notice in copies or substantial portions. Check dependencies, documentation, images and trademarks separately. Remove credentials and customer records from sample files.</p>
+<p><strong>Reusable extras.</strong> If you own the mapping templates, specify whether the buyer may use them across multiple stores. Keep the original open-source terms intact. The <a href="https://opensource.org/faq">Open Source Initiative FAQ</a> explains why customers can also redistribute software you sell.</p>
+<p><strong>Setup and maintenance.</strong> Write down the supported file format, the test that counts as completion and how many follow-up calls are included. Price future changes separately or reserve weekly time for them.</p>
+<p><strong>An outright sale.</strong> If a buyer wants exclusive ownership, pause before making that promise. Inventory contributor rights and third-party components with counsel. Handing over a repository does not establish that you own everything in it.</p>
+<h2>What should the offer say?</h2>
+<p>“Import your store catalog using the included column map and sample file. The setup option includes one custom mapping and a test import. Future supplier formats are quoted separately.”</p>
+<p><a href="https://funnel-farming.com/asset-farming/starter-kit?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=install_slots&amp;utm_content=closing">Use the Funnel Farming starter kit to package your first successful import</a>. Put the sample output beside the download description and offer only the setup slots you can deliver.</p></article></main>
+<script>
+const form=document.querySelector('form'),count=document.querySelector('#count'),slots=document.querySelector('#slots'),plan=document.querySelector('#plan'),balance=document.querySelector('#balance');
+function calculate(){
+slots.replaceChildren();plan.textContent=balance.textContent='';
+const [hours,reserved,time,requests]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber);
+if(!form.checkValidity()||![hours,reserved,time,requests].every(Number.isFinite)||reserved>hours||requests>1e6){count.textContent='Check your inputs';plan.textContent='Use quarter hours, whole minutes and whole customers. Reserved hours cannot exceed available hours.';return}
+const minutes=(hours-reserved)*60,fit=Math.min(requests,Math.floor(minutes/time)),later=requests-fit;
+count.textContent=fit+' of '+requests+' this week';
+for(let n=1;n<=Math.min(requests,20);n++){let tile=document.createElement('span');tile.textContent=n;if(n>fit)tile.className='later';slots.append(tile)}
+plan.textContent=(requests>20?'First 20 shown. ':'')+(later?'Offer '+later+' a later date. Dashed slots fall outside this week’s capacity.':'All requests fit the available time.');
+balance.textContent=minutes+' minutes available · '+(minutes-fit*time)+' minutes left after setup';
+}
+form.oninput=calculate;form.onreset=()=>setTimeout(calculate);calculate()
+</script></body></html>
