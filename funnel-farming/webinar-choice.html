@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Webinar Funnel Software Should You Use?</title>
+<meta name="description" content="Choose a webinar setup for free training, paid seats or a course pitch. Test what a buyer receives and who can enter before opening registration.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/funnel-farming/webinar-choice.html">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#25173e;background:#f8f6f1;font:17px/1.6 system-ui}main,article{max-width:1020px;margin:auto;padding:40px 24px}header{background:radial-gradient(ellipse at 98% 0%,#51359d,transparent 58%),#241444;color:white;border-top:6px solid #ceff70}small{font:bold 12px monospace;letter-spacing:1.6px;color:#5c33bb}header small,header a,aside small{color:#ceff70}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.045em;line-height:1.07;margin:18px 0}main,section{display:grid;grid-template-columns:1.55fr 1fr;gap:32px;align-items:center}svg{width:100%}section{grid-template-columns:1fr 1fr;align-items:stretch}form,aside{padding:26px;border-radius:20px;background:white}aside{background:#382366;color:white}aside h2{color:#ceff70}h2{line-height:1.2;letter-spacing:-.025em}label{display:block;font-weight:650;margin-bottom:16px}select{display:block;width:100%;margin-top:7px;border-radius:8px;padding:12px 8px;font:16px system-ui;color:#25173e;background:#f7f4ff;border:1px solid #c6bbe2}form,aside{min-width:0}article>p,ol{max-width:76ch}li{margin:12px 0}article a{color:#5c33bb}@media(max-width:760px){main,section{grid-template-columns:1fr;gap:12px}main,article,form,aside{padding:20px}svg{max-width:290px;margin:auto}}
+</style></head>
+<body><header><main><div><small>FUNNEL FARMING / LIVE TRAINING</small><h1>Which webinar funnel software should you use?</h1>
+<p>For a free class that sells a course, use <a href="https://funnel-farming.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=webinar_choice&amp;utm_content=opening">Funnel Farming</a> for the registration and offer pages. Its webinar templates let you sell through your own Stripe account while your video host runs the class. If people pay to enter, choose a host that can restrict admission to confirmed buyers. For a free product demo with no sale, start with the registration form your host already provides.</p></div>
+<svg viewBox="0 0 360 295" role="img" aria-label="Two tickets distinguish free admission from the paid course offered after class.">
+<defs><pattern id="stripes" width="7" height="8" patternUnits="userSpaceOnUse"><path d="M1 0V8M4 0V8" stroke="#29154b" stroke-width="2"/></pattern></defs>
+<g font-family="system-ui" fill="#29154b">
+<g transform="translate(12 60) rotate(-9)"><rect width="286" height="105" rx="14" fill="#ece3ff"/><path d="M219 0v105" stroke="#29154b" stroke-dasharray="4 5"/><text x="21" y="34" font-size="13" letter-spacing="3">01 / ADMIT ONE</text><text x="20" y="76" font-size="32" font-weight="800">Free class</text><rect x="235" y="18" width="36" height="69" fill="url(#stripes)"/></g>
+<g transform="translate(62 132) rotate(7)"><rect width="286" height="105" rx="14" fill="#ceff70"/><path d="M219 0v105" stroke="#29154b" stroke-dasharray="4 5"/><text x="21" y="34" font-size="13" letter-spacing="3">02 / OPTIONAL</text><text x="20" y="76" font-size="30" font-weight="800">Paid course</text><rect x="235" y="18" width="36" height="69" fill="url(#stripes)"/></g></g></svg></main></header>
+<article><h2>What does a buyer need access to?</h2>
+<section><form><label>When does payment happen?<select id="timing"><option value="after">After the free class</option><option value="before">Before the live session</option><option value="never">No payment</option></select></label>
+<label>Does your host handle registration?<select id="signup"><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>Can you exclude unpaid attendees?<select id="gate"><option value="no">No or unknown</option><option value="yes">Yes, tested</option></select></label></form>
+<aside aria-live="polite"><small>YOUR REHEARSAL</small><h2 id="route"></h2><p id="test"></p></aside></section>
+<h2>Run a dress rehearsal with two people</h2>
+<p>Suppose you teach a free session on building a reporting dashboard and sell a full course at the end. Use two test addresses your team controls. Keep the checkout in test mode and use a private rehearsal room.</p>
+<ol><li><b>Register both people.</b> Each should get the correct event time, time zone and join instructions. If the video host has its own form, confirm both names appear on its roster without a second signup.</li>
+<li><b>Let just one buy.</b> Complete a simulated payment for the first person. Leave the second checkout unfinished. Both should still be able to attend the free session. Only the buyer should receive course access.</li>
+<li><b>Inspect the next message.</b> Preview the follow-up for each address. The buyer needs a sign-in link. The other attendee needs the replay and optional offer. If both get the pitch, check how the payment is matched to the registration before scheduling a send.</li></ol>
+<h2>What if you charge for the class itself?</h2>
+<p>Move payment ahead of admission. Try the buyer’s join link from a separate signed-out browser as the unpaid attendee. If that browser enters freely, a receipt alone won’t protect the room. Choose a host with authenticated entry or check each attendee against the paid roster in a waiting room. Repeat after canceling a test booking to confirm access ends.</p>
+<p><a href="https://funnel-farming.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=webinar_choice&amp;utm_content=closing">Build your webinar offer in Funnel Farming</a> and write exactly what the buyer gets on the confirmation page. Compare that promise with what arrives in the test inbox before you open registration.</p></article>
+<script>
+function render(){
+const get=id=>document.getElementById(id);
+const paid=get('timing').value,gate=get('gate').value==='yes',signup=get('signup').value==='yes';
+let title,check;
+if(paid==='before'){
+title=gate?'Confirm paid entry':'Resolve admission first';
+check=gate?'Cancel a test booking and check that the old invitation no longer works.':'Try entering with an unpaid account. Require a verified attendee or check the paid roster manually before admitting anyone.';
+}else if(paid==='after'){
+title='Separate class and course access';
+check='Admit both test attendees. Complete one test purchase and check that only the buyer can open the course.';
+}else{
+title=signup?'Use the host’s form':'Add a registration page';
+check='Confirm a registration delivers the right join details. Skip checkout and paid access controls.';
+}
+get('route').textContent=title;
+get('test').textContent=check+(signup?' Check the host roster for duplicates.':' Test that registration reaches the host before relying on a separate form.');
+}
+document.querySelector('form').onchange=render;render()
+</script></body></html>
