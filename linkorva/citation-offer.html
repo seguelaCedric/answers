@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can I Pay to Be Cited by ChatGPT? Check the Evidence</title>
+<meta name="description" content="Check whether an agency showed you a paid ad, a product recommendation or a direct citation. Try the evidence checker before buying a placement.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/linkorva/citation-offer.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.58 system-ui;background:#f6f7fb;color:#142442}main{width:min(1020px,91%);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #bbc1cc}header b{font-size:23px;letter-spacing:-1px}small{font:700 12px monospace;letter-spacing:1.6px;color:#194cdc}section{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:40px 0}h1{font-size:clamp(38px,5vw,63px);line-height:1.02;letter-spacing:-.055em;margin:0}h2{line-height:1.13;letter-spacing:-.025em}a{color:#194cdc}svg{width:100%}form,aside{min-width:0}label{display:block;font-weight:650;margin-top:12px}select{display:block;width:100%;margin-top:5px;font:16px system-ui;color:inherit;padding:12px;border:1px solid #acbacf;border-radius:8px;background:white}aside{background:#10254c;color:white;border-radius:18px;padding:26px}aside small{color:#93defd}article{max-width:740px;padding:16px 0 56px}section+section{border-top:1px solid #bbc1cc;padding-top:16px}li{margin:12px 0}@media(max-width:740px){section{grid-template-columns:1fr;gap:14px;padding:25px 0}svg{max-width:320px;margin:auto}header small{font-size:10px}}
+</style></head><body><main>
+<header><b>Linkorva</b><small>AI SEARCH / BUYER GUIDE</small></header>
+<section><div><h1>Can I pay to be cited by ChatGPT?</h1>
+<p>No. A ChatGPT ad buys a separate placement. It cannot buy a link inside the answer. Ask the seller to open the source beside your product’s name. If it leads to a directory, the directory got the citation. Before paying for a listing there, check whether you qualify for free inclusion. <a href="https://linkorva.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=citation_offer&amp;utm_content=opening">Linkorva</a> finds directories that fit your product, skips paid-only sites and fills out submissions in your own Chrome browser.</p></div>
+<svg viewBox="0 0 400 320" role="img" aria-label="An answer links to a directory. A sponsored placement sits separately below.">
+<rect width="400" height="320" rx="22" fill="#194cdc"/><g font-family="system-ui"><rect x="28" y="28" width="344" height="169" rx="16" fill="white"/>
+<text x="50" y="62" font-weight="750" font-size="16" fill="#122653">Answer</text><path d="M51 85h252M51 106h179" stroke="#bccbe2" stroke-width="10" stroke-linecap="round"/>
+<circle cx="257" cy="106" r="13" fill="#194cdc"/><text x="253" y="111" fill="white" font-size="14">1</text><path d="M257 122v35h-28" stroke="#194cdc" fill="none" stroke-width="2"/>
+<rect x="47" y="136" width="182" height="42" rx="21" fill="#e1edff"/><text x="65" y="163" font-size="16" font-weight="650" fill="#1544b9">Directory review</text>
+<path d="M30 213h340" stroke="white" stroke-dasharray="4 6"/><rect x="28" y="229" width="344" height="65" rx="14" fill="#112d78"/><text x="50" y="269" fill="white" font-size="18" font-weight="650">Sponsored</text><path d="M180 262h160" stroke="#718ed5" stroke-width="9" stroke-linecap="round"/></g></svg></section>
+<section><form><h2>What did the seller show you?</h2>
+<label>Where is the evidence?<select id="where"><option>Inside the answer</option><option>Sponsored placement</option><option>Directory listing alone</option></select></label>
+<label>Where does the source link go?<select id="site"><option>A third-party website</option><option>My own website</option><option>No source link</option></select></label>
+<label>Does the answer recommend you?<select id="pick"><option>Yes, for the buyer’s needs</option><option>No, or unclear</option></select></label></form>
+<aside aria-live="polite"><small>EVIDENCE CHECK</small><h2 id="title"></h2><p id="proof"></p></aside></section>
+<article><h2>Would you pay for this result?</h2>
+<p>Suppose you sell a booking tool. A buyer asks, “Which booking apps let a client reschedule without creating an account?” The answer recommends your app, but the link opens a directory’s comparison. You have a recommendation and the directory has a citation. If an agency promised a link to your site, ask for a different example.</p>
+<p>Change the destination above to “My own website.” If the link opens your help article explaining guest rescheduling, that is a direct citation. Now change the recommendation to “No, or unclear.” The answer could cite your instructions while recommending a different app. Decide which outcome you want before agreeing on a fee.</p>
+<h2>How to check a proposal before signing</h2>
+<ol><li><b>Ask for the complete answer.</b> Get the original prompt, date, market and visible sources. A cropped product logo cannot establish where the link went. Open the link and check the final address after redirects.</li>
+<li><b>Separate the work from the outcome.</b> A vendor can deliver a researched directory list, submitted forms or a published comparison. Ask which items include a public URL and how rejected submissions are handled. OpenAI’s advertising guidance says ads do not influence answers.</li>
+<li><b>Track the path to a customer.</b> Give each directory a distinct campaign link where allowed. Check visits, trial starts and paid accounts from that link separately from direct ChatGPT referrals. A directory referral alone cannot tell you where the buyer first heard about you.</li></ol>
+<p><a href="https://linkorva.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=citation_offer&amp;utm_content=closing">Find matching directories with Linkorva</a> and check the first listing against the feature buyers care about. For the booking tool, explain exactly how guests reschedule and link to the instructions if the directory permits it.</p></article></main>
+<script>
+const byId=id=>document.getElementById(id);
+function update(){
+const [where,site,pick]=['where','site','pick'].map(id=>byId(id).selectedIndex);
+byId('site').disabled=byId('pick').disabled=where!==0;
+let title,proof;
+if(where===1){title='Paid visibility';proof='Check the ad report for clicks and conversions. Ask for a separate answer with a source link before counting a citation.'}
+else if(where===2){title='A listing only';proof='Open the listing to verify the product details. You still need a saved answer showing the directory as a source.'}
+else{title=['Third-party citation','Direct citation','No citation shown'][site];proof=(pick?'No recommendation established. ':'The answer also recommends your product. ')+['Check which details the directory used and whether they are current.','Confirm that the linked page supports the exact claim.','Ask for a link beside the claim before recording a source.'][site]}
+byId('title').textContent=title;byId('proof').textContent=proof
+}
+document.querySelector('form').onchange=update;update()
+</script></body></html>
