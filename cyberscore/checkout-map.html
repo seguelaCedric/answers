@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does a Website Security Check Cover Card Payments?</title>
+<meta name="description" content="Compare hosted and embedded checkout flows. Identify what a website report covers and which payment tests to request before launch.">
+<link rel="canonical" href="https://seguelacedric.github.io/answers/cyberscore/checkout-map.html">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122744;background:#f4f7fb;font:17px/1.6 system-ui}main,article{max-width:1020px;margin:auto;padding:40px 24px}header{background:radial-gradient(ellipse at 98% 0%,#155791,transparent 58%),#0b203f;color:white;border-top:6px solid #98edff}small{font:bold 12px monospace;letter-spacing:1.6px;color:#105783}header small,header a,aside small{color:#98edff}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.045em;line-height:1.07;margin:18px 0}main,section{display:grid;grid-template-columns:1.55fr 1fr;gap:32px;align-items:center}svg{width:100%}section{grid-template-columns:1fr 1fr;align-items:stretch}form,aside{padding:26px;border-radius:20px;background:white}aside{background:#11355b;color:white}aside h2{color:#98edff}h2{line-height:1.2;letter-spacing:-.025em}label{display:block;font-weight:650;margin-bottom:16px}select{display:block;width:100%;margin-top:7px;border-radius:8px;padding:12px 8px;font:16px system-ui;color:#122744;background:#eff6fc;border:1px solid #bbcfdf}form,aside{min-width:0}article>p,ol{max-width:76ch}li{margin:12px 0}article a{color:#105783}@media(max-width:760px){main,section{grid-template-columns:1fr;gap:12px}main,article,form,aside{padding:20px}svg{max-width:290px;margin:auto}}
+</style></head>
+<body><header><main><div><small>CYBERSCORE LABS / ONLINE STORES</small><h1>Do you check my checkout or card payments?</h1>
+<p>No. <a href="https://www.cyberscorelab.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=checkout_map&amp;utm_content=opening">CyberScore Labs</a> checks the public site’s HTTPS certificate and whether an HTTP visit redirects to HTTPS. Find the hostname on your report and compare it with the address buyers see at checkout. If the address changes from shop.example to pay.example, ask who manages that second host. If it stays the same, ask whether the payment form comes from another provider. Neither result tells you whether a payment went through.</p></div>
+<svg viewBox="0 0 360 294" role="img" aria-label="The store certificate belongs to shop.example. A separate payment host needs its own evidence.">
+<g font-family="system-ui" font-size="16"><rect x="4" y="12" width="297" height="132" rx="14" fill="#ecf7ff"/>
+<g fill="#155791"><circle cx="25" cy="31" r="4"/><circle cx="39" cy="31" r="4"/><circle cx="53" cy="31" r="4"/></g>
+<text x="22" y="68" fill="#112d4e" font-size="24" font-weight="750">shop.example</text>
+<text x="22" y="99" fill="#155791">Website certificate</text>
+<path d="M37 145v75h26m-9-9 9 9-9 9" fill="none" stroke="#98edff" stroke-width="3"/>
+<rect x="79" y="158" width="276" height="125" rx="14" fill="#112d4e" stroke="#98edff" stroke-width="2"/>
+<text x="101" y="202" fill="white" font-size="24" font-weight="750">pay.example</text><text x="101" y="236" fill="#98edff">Payment confirmation</text></g></svg></main></header>
+<article><h2>Which check is missing?</h2>
+<section><form><label>Where does the buyer enter payment details?<select id="flow"><option>Another website</option><option>Inside the store page</option><option>We have not confirmed</option></select></label>
+<label>Which test orders have you checked?<select id="orders"><option>Neither</option><option>Only a successful payment</option><option>Both success and decline</option></select></label>
+<label>What happened after a decline?<select id="decline"><option>Unknown</option><option>Order stayed unpaid</option><option>Order marked paid</option></select></label></form>
+<aside aria-live="polite"><small>NEXT CHECK</small><h2 id="owner"></h2><p id="host"></p><p id="next"></p></aside></section>
+<h2>How to read the checkout handoff</h2>
+<p>Imagine your shop sends buyers to a payment provider and then returns them to a thank-you page. A customer sees that page but the order still says “awaiting payment.” Before asking the customer to pay again, have your payments team match the order reference to the provider’s transaction record.</p>
+<ul><li><b>Provider shows a completed payment.</b> Check whether your order system received and processed confirmation. A second payment attempt could charge the customer twice.</li>
+<li><b>Provider shows a pending payment.</b> Wait for the final outcome under the provider’s process. Keep the order separate from confirmed purchases.</li>
+<li><b>Provider shows a decline but the store says paid.</b> Pause automatic fulfillment for the affected order and have the integration owner investigate the mismatch.</li></ul>
+<h2>What to request before launch</h2>
+<p>Ask the store developer to run one simulated success and one simulated decline in the provider’s test environment. Use test accounts and keep delivery disconnected from real customers. Compare the provider status, store status and shipment or download record for each order.</p>
+<p>For a prepaid download, a completed payment should grant access once. A decline should leave access off. If the store shows unpaid but the download still works, the status check alone missed a delivery problem. Repeat the test after the fix.</p>
+<p><a href="https://www.cyberscorelab.com/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=checkout_map&amp;utm_content=closing">Check your public storefront with CyberScore Labs</a> and save the hostname and date with the test results. Keep card numbers, credentials and customer records out of the checklist. This exercise cannot certify payment compliance.</p></article>
+<script>
+const el=id=>document.getElementById(id);
+function update(){
+const [flow,orders,decline]=['flow','orders','decline'].map(id=>el(id).selectedIndex);
+el('decline').disabled=orders!==2;
+el('host').textContent=['Ask the provider which checkout hostname it manages. Keep that evidence separate from the store report.','Ask the developer who supplies the embedded fields. The address bar identifies the outer page only.','Trace the test purchase with your developer and record the host at each step.'][flow];
+const actions=[['Run both test orders','Compare provider and store records for a simulated success and a decline.'],['Test a decline','Confirm a failed payment cannot release the prepaid order.'],['Find the decline record','Match the declined transaction to the store order before signing off.'],['Check delivery','Verify that the unpaid order delivered nothing and that the successful one delivered exactly once.'],['Investigate before launch','A declined test appeared paid. Hold the release and reconcile the records with the integration owner.']];
+const [title,action]=actions[orders===2?2+decline:orders];el('owner').textContent=title;el('next').textContent=action
+}
+document.querySelector('form').onchange=update;update()
+</script></body></html>
